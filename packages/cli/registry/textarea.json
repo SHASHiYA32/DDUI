@@ -1,0 +1,20 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "group": "Forms",
+  "description": "Grows as you type, with an optional character count.",
+  "files": [
+    {
+      "path": "textarea.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cx, useControllable } from \"./dd-utils\";\nimport \"./dd-theme.css\";\nimport \"./textarea.css\";\n\nexport interface TextareaProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, \"value\" | \"defaultValue\"> {\n  label: string;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n}\n\n/** Grows with its content. Pass maxLength to show a counter. */\nexport function Textarea({ label, value, defaultValue = \"\", onValueChange, onChange, maxLength, id, className, rows = 3, ...props }: TextareaProps) {\n  const auto = React.useId();\n  const field = id ?? auto;\n  const [text, setText] = useControllable(value, defaultValue, onValueChange);\n  const ref = React.useRef<HTMLTextAreaElement>(null);\n  React.useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    el.style.height = \"auto\";\n    el.style.height = `${el.scrollHeight}px`;\n  }, [text]);\n  return (\n    <div className={cx(\"dd-textarea\", className)}>\n      <label htmlFor={field}>{label}</label>\n      <textarea {...props} ref={ref} id={field} rows={rows} maxLength={maxLength} value={text} onChange={(e) => { setText(e.target.value); onChange?.(e); }} />\n      {maxLength !== undefined && <span className=\"dd-textarea__count\">{text.length} / {maxLength}</span>}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "textarea.css",
+      "content": ".dd-textarea { display: grid; gap: 8px; width: 100%; color: var(--dd-text); text-align: left; }\n.dd-textarea label { font-size: 14px; font-weight: 650; }\n.dd-textarea textarea { width: 100%; max-height: 320px; resize: none; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--dd-bg); box-shadow: var(--dd-inset); color: inherit; font: inherit; font-size: 16px; line-height: 1.5; transition: height 180ms var(--dd-ease); }\n.dd-textarea textarea::placeholder { color: var(--dd-muted); }\n.dd-textarea__count { justify-self: end; font-size: 12px; color: var(--dd-muted); font-variant-numeric: tabular-nums; }\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ]
+}

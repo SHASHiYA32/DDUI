@@ -1,0 +1,6 @@
+.dd-tooltip { position: relative; display: inline-flex; }
+.dd-tooltip > [role="tooltip"] { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 50; width: max-content; max-width: 220px; padding: 8px 12px; border-radius: 10px; background: var(--dd-text); color: var(--dd-bg); font-size: 12px; font-weight: 600; line-height: 1.4; text-align: center; visibility: hidden; opacity: 0; transform: translate(-50%, 6px) scale(0.92); transition: opacity 160ms, transform 300ms var(--dd-spring), visibility 160ms; }
+.dd-tooltip > [role="tooltip"]::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 11px; }
+.dd-tooltip[data-side="bottom"] > [role="tooltip"] { bottom: auto; top: calc(100% + 10px); }
+.dd-tooltip[data-side="bottom"] > [role="tooltip"]::after { top: auto; bottom: 100%; }
+.dd-tooltip[data-open] > [role="tooltip"] { visibility: visible; opacity: 1; transform: translate(-50%, 0) scale(1); }

@@ -1,0 +1,20 @@
+{
+  "name": "radio-group",
+  "title": "Radio Group",
+  "group": "Forms",
+  "description": "Option cards that press in when chosen.",
+  "files": [
+    {
+      "path": "radio-group.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cx, useControllable } from \"./dd-utils\";\nimport \"./dd-theme.css\";\nimport \"./radio-group.css\";\n\nexport interface RadioOption { value: string; label: string; description?: string; disabled?: boolean }\nexport interface RadioGroupProps {\n  label: string;\n  options: RadioOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  name?: string;\n  className?: string;\n}\n\nexport function RadioGroup({ label, options, value, defaultValue = \"\", onValueChange, name, className }: RadioGroupProps) {\n  const auto = React.useId();\n  const [current, setCurrent] = useControllable(value, defaultValue, onValueChange);\n  return (\n    <fieldset className={cx(\"dd-radio\", className)}>\n      <legend>{label}</legend>\n      {options.map((o) => (\n        <label key={o.value}>\n          <input type=\"radio\" name={name ?? auto} value={o.value} disabled={o.disabled} checked={current === o.value} onChange={() => setCurrent(o.value)} />\n          <span className=\"dd-radio__dot\" aria-hidden=\"true\" />\n          <span><strong>{o.label}</strong>{o.description && <small>{o.description}</small>}</span>\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n"
+    },
+    {
+      "path": "radio-group.css",
+      "content": ".dd-radio { display: grid; gap: 14px; width: 100%; margin: 0; padding: 0; border: 0; color: var(--dd-text); text-align: left; }\n.dd-radio legend { margin-bottom: 12px; padding: 0; font-size: 14px; font-weight: 650; }\n.dd-radio label { position: relative; display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--dd-radius); box-shadow: var(--dd-raised-sm); cursor: pointer; transition: box-shadow 260ms var(--dd-ease); }\n.dd-radio label:has(input:checked) { box-shadow: var(--dd-inset); }\n.dd-radio label:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }\n.dd-radio label:has(input:focus-visible) { outline: 2px solid var(--dd-accent-ink); outline-offset: 3px; }\n.dd-radio input { position: absolute; opacity: 0; }\n.dd-radio__dot { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: var(--dd-inset); }\n.dd-radio__dot::after { content: \"\"; width: 12px; height: 12px; border-radius: 50%; background: var(--dd-fill); transform: scale(0); transition: transform 350ms var(--dd-spring); }\n.dd-radio input:checked + .dd-radio__dot::after { transform: scale(1); }\n.dd-radio strong { display: block; font-size: 15px; font-weight: 650; }\n.dd-radio small { display: block; font-size: 13px; color: var(--dd-muted); }\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "otp-input",
+  "title": "OTP Input",
+  "group": "Forms",
+  "description": "One-time code boxes with paste and autofill.",
+  "files": [
+    {
+      "path": "otp-input.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cx, useControllable } from \"./dd-utils\";\nimport \"./dd-theme.css\";\nimport \"./otp-input.css\";\n\nexport interface OtpInputProps {\n  label: string;\n  length?: number;\n  value?: string;\n  onValueChange?: (value: string) => void;\n  onComplete?: (value: string) => void;\n  name?: string;\n  className?: string;\n}\n\n/** One real input behind the boxes, so paste and one-time-code autofill work. */\nexport function OtpInput({ label, length = 6, value, onValueChange, onComplete, name, className }: OtpInputProps) {\n  const id = React.useId();\n  const [code, setCode] = useControllable(value, \"\", onValueChange);\n  const [focused, setFocused] = React.useState(false);\n  return (\n    <div className={cx(\"dd-otp\", className)}>\n      <label htmlFor={id}>{label}</label>\n      <div className=\"dd-otp__wrap\">\n        <input id={id} name={name} inputMode=\"numeric\" autoComplete=\"one-time-code\" value={code}\n          onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}\n          onSelect={(e) => { const el = e.currentTarget; el.setSelectionRange(el.value.length, el.value.length); }}\n          onChange={(e) => {\n            const next = e.target.value.replace(/\\D/g, \"\").slice(0, length);\n            setCode(next);\n            if (next.length === length && next !== code) onComplete?.(next);\n          }} />\n        {Array.from({ length }, (_, i) => (\n          <span key={i} aria-hidden=\"true\" data-active={(focused && i === Math.min(code.length, length - 1)) || undefined} data-filled={!!code[i] || undefined}>{code[i] && <b>{code[i]}</b>}</span>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "otp-input.css",
+      "content": ".dd-otp { display: grid; gap: 10px; max-width: 100%; color: var(--dd-text); text-align: left; }\n.dd-otp label { font-size: 14px; font-weight: 650; }\n.dd-otp__wrap { position: relative; display: flex; gap: 10px; }\n.dd-otp input { position: absolute; inset: 0; z-index: 1; width: 100%; opacity: 0; font-size: 16px; cursor: text; }\n.dd-otp__wrap span { display: grid; place-items: center; width: 46px; min-width: 0; flex: 0 1 46px; height: 54px; border-radius: 14px; box-shadow: var(--dd-raised-sm); font-size: 22px; font-weight: 750; transition: box-shadow 220ms var(--dd-ease), transform 300ms var(--dd-spring); }\n.dd-otp__wrap span[data-filled] { box-shadow: var(--dd-inset); color: var(--dd-accent-ink); }\n.dd-otp__wrap span[data-active] { box-shadow: var(--dd-inset), 0 0 0 2px var(--dd-accent-ink); transform: translateY(-3px); }\n.dd-otp b { animation: dd-pop 320ms var(--dd-spring); }\n@keyframes dd-pop { from { opacity: 0; transform: scale(0.3); } }\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ]
+}

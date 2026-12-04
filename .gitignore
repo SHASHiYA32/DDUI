@@ -2,7 +2,3 @@ node_modules
 .next
 out
 *.tsbuildinfo
-web/components/dd
-web/lib/generated
-web/public/r
-packages/cli/registry

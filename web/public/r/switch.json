@@ -1,0 +1,20 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "group": "Forms",
+  "description": "A springy on and off control.",
+  "files": [
+    {
+      "path": "switch.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cx } from \"./dd-utils\";\nimport \"./dd-theme.css\";\nimport \"./switch.css\";\n\nexport interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"onChange\" | \"size\"> {\n  label?: React.ReactNode;\n  onCheckedChange?: (checked: boolean) => void;\n}\n\nexport const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function Switch({ label, onCheckedChange, className, ...props }, ref) {\n  return (\n    <label className={cx(\"dd-switch\", className)}>\n      <input {...props} ref={ref} type=\"checkbox\" role=\"switch\" onChange={(e) => onCheckedChange?.(e.target.checked)} />\n      <span className=\"dd-switch__track\" aria-hidden=\"true\"><span className=\"dd-switch__thumb\" /></span>\n      {label && <span>{label}</span>}\n    </label>\n  );\n});\n"
+    },
+    {
+      "path": "switch.css",
+      "content": ".dd-switch { position: relative; display: inline-flex; align-items: center; gap: 12px; color: var(--dd-text); font-size: 15px; font-weight: 550; cursor: pointer; text-align: left; }\n.dd-switch input { position: absolute; opacity: 0; width: 56px; height: 30px; margin: 0; cursor: inherit; }\n.dd-switch__track { flex: none; width: 56px; height: 30px; padding: 4px; border-radius: 99px; background: var(--dd-bg); box-shadow: var(--dd-inset); pointer-events: none; transition: background-color 250ms; }\n.dd-switch__thumb { display: block; width: 22px; height: 22px; border-radius: 99px; background: var(--dd-bg); box-shadow: var(--dd-raised-sm); transition: transform 380ms var(--dd-spring), width 200ms var(--dd-ease), background-color 200ms; }\n.dd-switch input:checked + .dd-switch__track { background: var(--dd-accent); box-shadow: inset 2px 2px 6px rgb(0 0 0 / 0.3), var(--dd-glow); }\n.dd-switch input:checked + .dd-switch__track .dd-switch__thumb { transform: translateX(26px); background: #fff; }\n.dd-switch input:active + .dd-switch__track .dd-switch__thumb { width: 28px; }\n.dd-switch input:checked:active + .dd-switch__track .dd-switch__thumb { transform: translateX(20px); }\n.dd-switch input:focus-visible + .dd-switch__track { outline: 2px solid var(--dd-accent-ink); outline-offset: 3px; }\n.dd-switch:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ]
+}

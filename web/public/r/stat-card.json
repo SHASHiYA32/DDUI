@@ -1,0 +1,20 @@
+{
+  "name": "stat-card",
+  "title": "Stat Card",
+  "group": "Data",
+  "description": "A metric that counts up, with change and trend line.",
+  "files": [
+    {
+      "path": "stat-card.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cx } from \"./dd-utils\";\nimport \"./dd-theme.css\";\nimport \"./stat-card.css\";\n\nexport interface StatCardProps {\n  label: string;\n  value: number;\n  format?: (value: number) => string;\n  /** Change in percent. Positive shows as a rise. */\n  change?: number;\n  /** Values for the trend line. */\n  trend?: number[];\n  className?: string;\n}\n\nconst whole = (v: number) => Math.round(v).toLocaleString(\"en-US\");\n\nexport function StatCard({ label, value, format = whole, change, trend, className }: StatCardProps) {\n  const [shown, setShown] = React.useState(value);\n  const from = React.useRef(0);\n  React.useEffect(() => {\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) { from.current = value; setShown(value); return; }\n    const begin = from.current;\n    let frame = 0, start = 0;\n    const step = (now: number) => {\n      start ||= now;\n      const t = Math.min(1, (now - start) / 900);\n      from.current = begin + (value - begin) * (1 - Math.pow(1 - t, 4));\n      setShown(from.current);\n      if (t < 1) frame = requestAnimationFrame(step);\n    };\n    frame = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(frame);\n  }, [value]);\n\n  let line = \"\";\n  if (trend && trend.length > 1) {\n    const lo = Math.min(...trend), span = Math.max(...trend) - lo || 1;\n    line = trend.map((v, i) => `${i ? \"L\" : \"M\"}${((i / (trend.length - 1)) * 100).toFixed(1)} ${(30 - ((v - lo) / span) * 26).toFixed(1)}`).join(\"\");\n  }\n\n  return (\n    <div className={cx(\"dd-stat\", className)}>\n      <span className=\"dd-stat__label\">{label}</span>\n      <strong><span aria-hidden=\"true\">{format(shown)}</span><span className=\"dd-stat__sr\">{format(value)}</span></strong>\n      {change !== undefined && <span className=\"dd-stat__change\" data-down={change < 0 || undefined}>{change < 0 ? \"▼\" : \"▲\"} {Math.abs(change)}%<span className=\"dd-stat__sr\">{change < 0 ? \" down\" : \" up\"}</span></span>}\n      {line && <svg viewBox=\"0 0 100 34\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d={line} pathLength=\"1\" /></svg>}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "stat-card.css",
+      "content": ".dd-stat { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 10px; width: 100%; padding: 20px; border-radius: 22px; background: var(--dd-bg); box-shadow: var(--dd-raised); color: var(--dd-text); text-align: left; transition: transform 300ms var(--dd-ease); }\n.dd-stat:hover { transform: translateY(-3px); }\n.dd-stat__label { grid-column: 1 / -1; color: var(--dd-muted); font-size: 13px; font-weight: 650; }\n.dd-stat strong { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }\n.dd-stat__change { color: var(--dd-success); font-size: 12px; font-weight: 750; }\n.dd-stat__change[data-down] { color: var(--dd-danger); }\n.dd-stat svg { grid-column: 1 / -1; width: 100%; height: 42px; margin-top: 8px; overflow: visible; fill: none; stroke: var(--dd-accent-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }\n.dd-stat path { vector-effect: non-scaling-stroke; }\n.dd-stat svg { animation: dd-reveal 1.1s var(--dd-ease) both; }\n.dd-stat__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.dd-stat { position: relative; }\n@keyframes dd-reveal { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -5px -10px 0); } }\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ]
+}

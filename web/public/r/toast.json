@@ -1,0 +1,20 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "group": "Feedback",
+  "description": "Stacked notifications with a countdown that pauses on hover.",
+  "files": [
+    {
+      "path": "toast.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport \"./dd-theme.css\";\nimport \"./toast.css\";\n\nexport interface ToastOptions { title: string; description?: string; tone?: \"info\" | \"success\" | \"warning\" | \"danger\"; duration?: number }\ninterface Item extends ToastOptions { id: number }\n\nlet items: Item[] = [];\nlet count = 0;\nconst listeners = new Set<() => void>();\nconst emit = () => listeners.forEach((l) => l());\nconst subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };\nconst empty: Item[] = [];\n\nexport function toast(options: ToastOptions) {\n  const id = ++count;\n  items = [...items.slice(-3), { ...options, id }];\n  emit();\n  return id;\n}\nexport function dismiss(id: number) { items = items.filter((t) => t.id !== id); emit(); }\n\nfunction Toast({ item }: { item: Item }) {\n  const [paused, setPaused] = React.useState(false);\n  const duration = item.duration ?? 4500;\n  const left = React.useRef(duration);\n  React.useEffect(() => {\n    if (paused) return;\n    const started = Date.now();\n    const timer = setTimeout(() => dismiss(item.id), left.current);\n    return () => { clearTimeout(timer); left.current -= Date.now() - started; };\n  }, [paused, item.id]);\n  return (\n    <li className=\"dd-toast\" data-tone={item.tone ?? \"info\"} data-paused={paused || undefined} role={item.tone === \"danger\" ? \"alert\" : undefined}\n      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>\n      <div><strong>{item.title}</strong>{item.description && <span>{item.description}</span>}</div>\n      <button type=\"button\" aria-label=\"Dismiss\" onClick={() => dismiss(item.id)}>×</button>\n      <i style={{ animationDuration: `${duration}ms` }} aria-hidden=\"true\" />\n    </li>\n  );\n}\n\n/** Render once, near the root of your app. */\nexport function Toaster() {\n  const list = React.useSyncExternalStore(subscribe, () => items, () => empty);\n  return <ol className=\"dd-toaster\" aria-live=\"polite\">{list.map((t) => <Toast key={t.id} item={t} />)}</ol>;\n}\n"
+    },
+    {
+      "path": "toast.css",
+      "content": ".dd-toaster { position: fixed; right: 20px; bottom: 20px; z-index: 1000; display: grid; gap: 14px; width: min(360px, calc(100vw - 40px)); margin: 0; padding: 0; list-style: none; }\n.dd-toast { position: relative; overflow: hidden; display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 16px 16px 18px 20px; border: 1px solid var(--dd-line); border-radius: var(--dd-radius); background: var(--dd-bg); color: var(--dd-text); box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45); text-align: left; animation: dd-toast 440ms var(--dd-spring); --dd-tone: var(--dd-accent-ink); }\n.dd-toast[data-tone=\"success\"] { --dd-tone: var(--dd-success); }\n.dd-toast[data-tone=\"warning\"] { --dd-tone: var(--dd-warning); }\n.dd-toast[data-tone=\"danger\"] { --dd-tone: var(--dd-danger); }\n.dd-toast strong { display: block; color: var(--dd-tone); font-size: 14px; }\n.dd-toast span { display: block; font-size: 13px; color: var(--dd-muted); }\n.dd-toast button { border: 0; background: transparent; color: var(--dd-muted); font-size: 20px; line-height: 1; cursor: pointer; border-radius: 6px; }\n.dd-toast i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--dd-tone); transform-origin: left; animation: dd-countdown linear forwards; }\n.dd-toast[data-paused] i { animation-play-state: paused; }\n@keyframes dd-toast { from { opacity: 0; transform: translateX(40px) scale(0.94); } }\n@keyframes dd-countdown { to { transform: scaleX(0); } }\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "theme"
+  ]
+}
