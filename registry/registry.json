@@ -1,0 +1,312 @@
+{
+  "name": "ddui",
+  "components": [
+    {
+      "name": "theme",
+      "title": "Theme",
+      "group": "Core",
+      "hidden": true,
+      "description": "Soft UI tokens, light and dark modes, accent themes.",
+      "files": [
+        "theme/dd-theme.css",
+        "theme/dd-utils.ts"
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "group": "Actions",
+      "description": "Soft, solid, ghost and danger buttons with ripple, loading and success states.",
+      "files": [
+        "button/button.tsx",
+        "button/button.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "group": "Actions",
+      "description": "An action menu with staggered entry and arrow key navigation.",
+      "files": [
+        "dropdown-menu/dropdown-menu.tsx",
+        "dropdown-menu/dropdown-menu.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "group": "Forms",
+      "description": "Labelled field with icon, hint, error shake and password reveal.",
+      "files": [
+        "input/input.tsx",
+        "input/input.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "group": "Forms",
+      "description": "Grows as you type, with an optional character count.",
+      "files": [
+        "textarea/textarea.tsx",
+        "textarea/textarea.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "group": "Forms",
+      "description": "A styled listbox with keyboard and type-ahead support.",
+      "files": [
+        "select/select.tsx",
+        "select/select.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "group": "Forms",
+      "description": "A checkbox whose tick draws itself.",
+      "files": [
+        "checkbox/checkbox.tsx",
+        "checkbox/checkbox.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "group": "Forms",
+      "description": "Option cards that press in when chosen.",
+      "files": [
+        "radio-group/radio-group.tsx",
+        "radio-group/radio-group.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "group": "Forms",
+      "description": "A springy on and off control.",
+      "files": [
+        "switch/switch.tsx",
+        "switch/switch.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "group": "Forms",
+      "description": "A range control with a live value readout.",
+      "files": [
+        "slider/slider.tsx",
+        "slider/slider.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "otp-input",
+      "title": "OTP Input",
+      "group": "Forms",
+      "description": "One-time code boxes with paste and autofill.",
+      "files": [
+        "otp-input/otp-input.tsx",
+        "otp-input/otp-input.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "group": "Layout",
+      "description": "A raised or inset surface with header, content and footer.",
+      "files": [
+        "card/card.tsx",
+        "card/card.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "group": "Layout",
+      "description": "Tabs with a sliding indicator.",
+      "files": [
+        "tabs/tabs.tsx",
+        "tabs/tabs.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "group": "Layout",
+      "description": "Sections that open with a smooth height change.",
+      "files": [
+        "accordion/accordion.tsx",
+        "accordion/accordion.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "group": "Overlays",
+      "description": "A modal built on the native dialog element.",
+      "files": [
+        "dialog/dialog.tsx",
+        "dialog/dialog.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "group": "Overlays",
+      "description": "A short hint on hover or focus.",
+      "files": [
+        "tooltip/tooltip.tsx",
+        "tooltip/tooltip.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "group": "Feedback",
+      "description": "Stacked notifications with a countdown that pauses on hover.",
+      "files": [
+        "toast/toast.tsx",
+        "toast/toast.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "group": "Feedback",
+      "description": "Linear and ring progress.",
+      "files": [
+        "progress/progress.tsx",
+        "progress/progress.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "group": "Feedback",
+      "description": "Loading placeholders with a shimmer.",
+      "files": [
+        "skeleton/skeleton.tsx",
+        "skeleton/skeleton.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "group": "Data",
+      "description": "Status labels with an optional live dot.",
+      "files": [
+        "badge/badge.tsx",
+        "badge/badge.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "group": "Data",
+      "description": "Photos or initials, with status and stacked groups.",
+      "files": [
+        "avatar/avatar.tsx",
+        "avatar/avatar.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    },
+    {
+      "name": "stat-card",
+      "title": "Stat Card",
+      "group": "Data",
+      "description": "A metric that counts up, with change and trend line.",
+      "files": [
+        "stat-card/stat-card.tsx",
+        "stat-card/stat-card.css"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme"
+      ]
+    }
+  ]
+}

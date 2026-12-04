@@ -1,0 +1,9 @@
+.dd-checkbox { position: relative; display: inline-flex; align-items: center; gap: 12px; color: var(--dd-text); font-size: 15px; font-weight: 550; cursor: pointer; text-align: left; }
+.dd-checkbox input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; cursor: inherit; }
+.dd-checkbox svg { flex: none; width: 26px; height: 26px; border-radius: 9px; background: var(--dd-bg); box-shadow: var(--dd-inset); fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: background-color 200ms, transform 300ms var(--dd-spring); }
+.dd-checkbox path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 300ms var(--dd-ease); }
+.dd-checkbox input:checked + svg { background: var(--dd-accent); box-shadow: var(--dd-raised-sm); }
+.dd-checkbox input:checked + svg path { stroke-dashoffset: 0; }
+.dd-checkbox input:active + svg { transform: scale(0.85); }
+.dd-checkbox input:focus-visible + svg { outline: 2px solid var(--dd-accent-ink); outline-offset: 3px; }
+.dd-checkbox:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }

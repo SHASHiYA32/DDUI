@@ -1,0 +1,11 @@
+{
+  "name": "ddui-monorepo",
+  "private": true,
+  "workspaces": ["packages/*", "web"],
+  "scripts": {
+    "registry": "node scripts/build-registry.mjs",
+    "dev": "npm run registry && npm run dev -w web",
+    "build": "npm run registry && npm run build -w web",
+    "ddui": "node packages/cli/bin/ddui.mjs"
+  }
+}

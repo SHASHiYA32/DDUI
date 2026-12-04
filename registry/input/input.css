@@ -1,0 +1,14 @@
+.dd-input { display: grid; gap: 8px; width: 100%; color: var(--dd-text); text-align: left; }
+.dd-input label { font-size: 14px; font-weight: 650; }
+.dd-input__box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 14px; background: var(--dd-bg); box-shadow: var(--dd-inset), 0 0 0 0 transparent; transition: box-shadow 240ms var(--dd-ease); }
+.dd-input__box:focus-within { box-shadow: var(--dd-inset), 0 0 0 2px var(--dd-accent-ink); }
+.dd-input__icon { display: flex; color: var(--dd-muted); transition: color 200ms, transform 300ms var(--dd-spring); }
+.dd-input__box:focus-within .dd-input__icon { color: var(--dd-accent-ink); transform: scale(1.12); }
+.dd-input input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: inherit; font: inherit; font-size: 16px; outline: none !important; }
+.dd-input input::placeholder { color: var(--dd-muted); opacity: 0.85; }
+.dd-input__toggle { border: 0; border-radius: 8px; padding: 5px 9px; background: var(--dd-bg); box-shadow: var(--dd-raised-sm); color: var(--dd-text); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.dd-input .dd-input__note { margin: 0; font-size: 13px; color: var(--dd-muted); animation: dd-note 240ms var(--dd-ease); }
+.dd-input[data-invalid] .dd-input__box { box-shadow: var(--dd-inset), 0 0 0 2px var(--dd-danger); animation: dd-shake 320ms; }
+.dd-input[data-invalid] .dd-input__note { color: var(--dd-danger); }
+@keyframes dd-note { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes dd-shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }

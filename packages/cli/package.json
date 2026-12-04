@@ -1,0 +1,12 @@
+{
+  "name": "ddui-cli",
+  "version": "0.2.0",
+  "description": "DD/UI: copy animated soft UI React components into your project.",
+  "type": "module",
+  "bin": { "ddui": "bin/ddui.mjs" },
+  "files": ["bin", "registry"],
+  "engines": { "node": ">=18" },
+  "keywords": ["react", "components", "ui", "animation", "cli"],
+  "license": "MIT",
+  "scripts": { "prepublishOnly": "node ../../scripts/build-registry.mjs" }
+}

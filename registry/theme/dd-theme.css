@@ -1,0 +1,58 @@
+/* DD/UI tokens. Set data-mode="dark" (or class="dark") and data-accent="..." on <html>. */
+:root {
+  --dd-bg: #e9edf5;
+  --dd-text: #222a3d;
+  --dd-muted: #4f5970;
+  --dd-hi: #ffffff;
+  --dd-lo: rgb(142 157 188 / 0.5);
+  --dd-line: rgb(79 89 112 / 0.16);
+  --dd-success: #046c4e;
+  --dd-warning: #8a4b00;
+  --dd-danger: #b4192f;
+  --dd-accent: #4f46e5;
+  --dd-accent-2: #6d3fe0;
+  --dd-accent-ink: #4338ca;
+  --dd-on-accent: #ffffff;
+  --dd-radius: 16px;
+  --dd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dd-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+}
+[data-mode="dark"], .dark {
+  --dd-bg: #222631;
+  --dd-text: #edf0f8;
+  --dd-muted: #b0b9ce;
+  --dd-hi: rgb(255 255 255 / 0.065);
+  --dd-lo: rgb(6 8 14 / 0.55);
+  --dd-line: rgb(255 255 255 / 0.1);
+  --dd-success: #6ee7b7;
+  --dd-warning: #fcd37a;
+  --dd-danger: #ffa3ae;
+  --dd-accent-ink: #b4bcff;
+  color-scheme: dark;
+}
+[data-accent="ocean"] { --dd-accent: #0369a1; --dd-accent-2: #0e7490; --dd-accent-ink: #075985; }
+[data-accent="emerald"] { --dd-accent: #047857; --dd-accent-2: #0f766e; --dd-accent-ink: #065f46; }
+[data-accent="coral"] { --dd-accent: #c2410c; --dd-accent-2: #be185d; --dd-accent-ink: #9a3412; }
+[data-accent="violet"] { --dd-accent: #7e22ce; --dd-accent-2: #a21caf; --dd-accent-ink: #6b21a8; }
+[data-mode="dark"][data-accent="ocean"], .dark[data-accent="ocean"] { --dd-accent-ink: #7dd3fc; }
+[data-mode="dark"][data-accent="emerald"], .dark[data-accent="emerald"] { --dd-accent-ink: #6ee7b7; }
+[data-mode="dark"][data-accent="coral"], .dark[data-accent="coral"] { --dd-accent-ink: #fdba9b; }
+[data-mode="dark"][data-accent="violet"], .dark[data-accent="violet"] { --dd-accent-ink: #e0b3ff; }
+
+:root, [data-mode], [data-accent], .dark {
+  --dd-raised: -6px -6px 14px var(--dd-hi), 7px 7px 16px var(--dd-lo);
+  --dd-raised-sm: -3px -3px 7px var(--dd-hi), 3px 3px 8px var(--dd-lo);
+  --dd-raised-lg: -10px -10px 26px var(--dd-hi), 14px 14px 32px var(--dd-lo);
+  --dd-inset: inset 3px 3px 7px var(--dd-lo), inset -3px -3px 7px var(--dd-hi);
+  --dd-fill: linear-gradient(135deg, var(--dd-accent), var(--dd-accent-2));
+  --dd-glow: 0 8px 20px -8px var(--dd-accent);
+}
+[class^="dd-"], [class^="dd-"] * { box-sizing: border-box; }
+:where([class^="dd-"]):focus-visible, :where([class^="dd-"]) :focus-visible { outline: 2px solid var(--dd-accent-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  [class^="dd-"], [class^="dd-"] *, [class^="dd-"]::before, [class^="dd-"]::after, [class^="dd-"] *::before, [class^="dd-"] *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important;
+  }
+}
+@media (forced-colors: active) { [class^="dd-"] button, button[class^="dd-"], [class^="dd-"] input { border: 1px solid ButtonText; } }
