@@ -1,6 +1,78 @@
 {
   "components": [
     {
+      "name": "chat",
+      "title": "Chat",
+      "group": "AI",
+      "description": "A message list that follows new replies, with user, assistant and system messages."
+    },
+    {
+      "name": "prompt-input",
+      "title": "Prompt Input",
+      "group": "AI",
+      "description": "A growing composer with send, stop, attachments and a toolbar."
+    },
+    {
+      "name": "streaming-text",
+      "title": "Streaming Text",
+      "group": "AI",
+      "description": "Types out model output smoothly as chunks arrive."
+    },
+    {
+      "name": "ai-loader",
+      "title": "AI Loader",
+      "group": "AI",
+      "description": "Dots, orb and skeleton states while the model works."
+    },
+    {
+      "name": "reasoning",
+      "title": "Reasoning",
+      "group": "AI",
+      "description": "A collapsible thinking panel with a timer."
+    },
+    {
+      "name": "tool-call",
+      "title": "Tool Call",
+      "group": "AI",
+      "description": "Tool status, input and output, with human approval."
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "group": "AI",
+      "description": "Code with copy, line numbers and highlighted lines."
+    },
+    {
+      "name": "message-actions",
+      "title": "Message Actions",
+      "group": "AI",
+      "description": "Copy, regenerate, rate and switch between answers."
+    },
+    {
+      "name": "sources",
+      "title": "Sources",
+      "group": "AI",
+      "description": "Citation markers and an expandable source list."
+    },
+    {
+      "name": "prompt-suggestions",
+      "title": "Prompt Suggestions",
+      "group": "AI",
+      "description": "Starter prompts as chips or cards."
+    },
+    {
+      "name": "model-selector",
+      "title": "Model Selector",
+      "group": "AI",
+      "description": "Pick a model, with descriptions and badges."
+    },
+    {
+      "name": "context-meter",
+      "title": "Context Meter",
+      "group": "AI",
+      "description": "Token usage and cost as a ring or bar."
+    },
+    {
       "name": "button",
       "title": "Button",
       "group": "Actions",

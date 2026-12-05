@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { aiDocs } from "./ai-demos";
 import { Accordion } from "@/components/ui/accordion";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { CommandPalette } from "@/components/ui/command-palette";
@@ -143,10 +144,12 @@ function StepperDemo() {
 }
 
 type Row = [string, string, string];
-export interface Doc { demo: React.ComponentType; code: string; props: Row[] }
+export interface Example { title: string; description: string; demo: React.ComponentType; code: string; server?: { title: string; code: string } }
+export interface Doc { demo: React.ComponentType; code: string; props: Row[]; examples?: Example[] }
 const doc = (demo: React.ComponentType, code: string, props: Row[]): Doc => ({ demo, code, props });
 
 export const docs: Record<string, Doc> = {
+  ...aiDocs,
   button: doc(() => (<div className="row"><SaveButton /><Button>Soft</Button><Button variant="ghost">Ghost</Button><Button variant="danger">Remove</Button><Button disabled>Disabled</Button></div>),
 `<Button variant="solid">Save changes</Button>
 <Button loading={saving} success={saved}>Save</Button>`,

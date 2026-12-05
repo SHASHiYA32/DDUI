@@ -1,0 +1,18 @@
+// app/api/chat/route.ts
+export async function POST(request: Request) {
+  const { messages } = await request.json();
+  const encoder = new TextEncoder();
+
+  const stream = new ReadableStream({
+    async start(controller) {
+      // streamFromYourModel is yours to write: call your AI provider's SDK
+      // here and yield the text of each chunk. Keep the API key on the server.
+      for await (const text of streamFromYourModel(messages, request.signal)) {
+        controller.enqueue(encoder.encode(text));
+      }
+      controller.close();
+    },
+  });
+
+  return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

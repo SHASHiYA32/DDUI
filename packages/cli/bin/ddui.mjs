@@ -196,7 +196,7 @@ async function add(names, opts) {
 async function list(opts) {
   const registry = opts.registry ?? (await readConfig(opts.cwd))?.registry;
   const { components } = await load("index", registry);
-  for (const c of components) console.log(`${color(35, c.name.padEnd(16))}${c.description}`);
+  for (const c of components) console.log(`${color(35, c.name.padEnd(20))}${c.description}`);
 }
 
 try {

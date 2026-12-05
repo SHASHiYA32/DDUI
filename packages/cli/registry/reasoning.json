@@ -1,0 +1,17 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning",
+  "group": "AI",
+  "description": "A collapsible thinking panel with a timer.",
+  "files": [
+    {
+      "path": "reasoning.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ReasoningProps {\n  /** True while the model is still thinking: opens the panel and counts the time. */\n  active?: boolean;\n  /** Seconds taken, if your API reports it. */\n  duration?: number;\n  defaultOpen?: boolean;\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function Reasoning({ active, duration, defaultOpen = false, children, className }: ReasoningProps) {\n  const id = React.useId();\n  const [open, setOpen] = React.useState(defaultOpen || !!active);\n  const [elapsed, setElapsed] = React.useState<number | null>(null);\n  const was = React.useRef(!!active);\n\n  React.useEffect(() => {\n    if (!active) { if (was.current) setOpen(defaultOpen); was.current = false; return; }\n    was.current = true;\n    setOpen(true);\n    const start = Date.now();\n    setElapsed(0);\n    const timer = setInterval(() => setElapsed(Math.round((Date.now() - start) / 1000)), 500);\n    return () => clearInterval(timer);\n  }, [active, defaultOpen]);\n\n  const seconds = duration ?? elapsed;\n  const title = active ? `Thinking${seconds ? ` for ${seconds}s` : \"\"}` : seconds === null ? \"Reasoning\" : `Thought for ${Math.max(1, seconds)}s`;\n\n  return (\n    <div data-slot=\"dd-reasoning\" className={cn(\"w-full rounded-2xl text-left text-dd-text transition-shadow duration-300\", open ? \"shadow-dd-inset\" : \"shadow-dd-raised-sm\", className)}>\n      <button type=\"button\" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className=\"flex w-full cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-dd-accent-ink\">\n        <span aria-hidden=\"true\" className={cn(\"text-dd-accent-ink\", active && \"animate-pulse\")}>✦</span>\n        <span className=\"flex-1 tabular-nums\">{title}</span>\n        <span aria-hidden=\"true\" className={cn(\"text-dd-muted transition-transform duration-300 ease-dd-spring\", open && \"rotate-180\")}>▾</span>\n      </button>\n      <div id={id} className={cn(\"grid transition-[grid-template-rows,visibility] duration-350 ease-dd-out\", open ? \"visible grid-rows-[1fr]\" : \"invisible grid-rows-[0fr]\")}>\n        <div className=\"overflow-hidden\"><div className=\"mx-4 mb-4 border-l-2 border-dd-accent pl-3 text-[13px] leading-relaxed text-dd-muted\">{children}</div></div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

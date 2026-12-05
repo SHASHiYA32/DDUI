@@ -13,7 +13,7 @@ export function Gallery() {
     {found.length === 0 && <p>No component matches “{query}”. Try a shorter word.</p>}
     <div className="gallery">
       {found.map((c) => { const Demo = docs[c.name].demo; return (
-        <article key={c.name} className={c.name === "data-table" ? "col-span-full [&_.gallery-stage>div]:max-w-3xl" : undefined}>
+        <article key={c.name} className={["data-table", "chat"].includes(c.name) ? "col-span-full [&_.gallery-stage>div]:max-w-3xl" : undefined}>
           <div className="gallery-stage"><div><Demo /></div></div>
           <h2><Link href={`/docs/components/${c.name}`}>{c.title}</Link></h2>
           <p>{c.description}</p>

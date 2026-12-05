@@ -1,0 +1,17 @@
+{
+  "name": "code-block",
+  "title": "Code Block",
+  "group": "AI",
+  "description": "Code with copy, line numbers and highlighted lines.",
+  "files": [
+    {
+      "path": "code-block.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CodeBlockProps {\n  code: string;\n  language?: string;\n  filename?: string;\n  lineNumbers?: boolean;\n  /** Line numbers to highlight, starting at 1. */\n  highlight?: number[];\n  /** Hides the copy button until the code has finished arriving. */\n  streaming?: boolean;\n  className?: string;\n}\n\nexport function CodeBlock({ code, language, filename, lineNumbers, highlight = [], streaming, className }: CodeBlockProps) {\n  const [state, setState] = React.useState<\"idle\" | \"copied\" | \"failed\">(\"idle\");\n  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);\n  React.useEffect(() => () => clearTimeout(timer.current), []);\n  const copy = async () => {\n    try { await navigator.clipboard.writeText(code); setState(\"copied\"); }\n    catch { setState(\"failed\"); }\n    clearTimeout(timer.current);\n    timer.current = setTimeout(() => setState(\"idle\"), 1800);\n  };\n  const title = filename ?? language ?? \"Code\";\n  return (\n    <figure data-slot=\"dd-code-block\" className={cn(\"grid w-full grid-cols-[minmax(0,1fr)] gap-2 rounded-2xl bg-dd-bg p-2 text-left text-dd-text shadow-dd-raised-sm\", className)}>\n      <figcaption className=\"flex items-center justify-between gap-3 pl-3\">\n        <span className=\"truncate text-xs font-bold text-dd-muted\">{title}{filename && language ? ` (${language})` : \"\"}</span>\n        {streaming ? <span className=\"animate-pulse py-1.5 pr-2 text-xs font-bold text-dd-accent-ink\">Writing…</span> : (\n          <button type=\"button\" onClick={copy} aria-live=\"polite\" className={cn(\"cursor-pointer rounded-[10px] px-3 py-1.5 text-xs font-bold shadow-dd-raised-sm active:shadow-dd-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dd-accent-ink\", state === \"copied\" && \"text-dd-success\")}>\n            {state === \"copied\" ? \"✓ Copied\" : state === \"failed\" ? \"Select to copy\" : \"Copy\"}\n          </button>\n        )}\n      </figcaption>\n      <pre tabIndex={0} aria-label={title} className=\"max-h-80 overflow-auto rounded-xl py-3 font-mono text-[13px] leading-relaxed shadow-dd-inset focus-visible:outline-2 focus-visible:outline-dd-accent-ink\">\n        <code className=\"block w-max min-w-full\">\n          {code.replace(/\\n$/, \"\").split(\"\\n\").map((line, i) => (\n            <span key={i} className={cn(\"flex px-3\", highlight.includes(i + 1) && \"bg-dd-accent/15\")}>\n              {lineNumbers && <span aria-hidden=\"true\" className=\"mr-4 w-6 shrink-0 select-none text-right text-dd-muted\">{i + 1}</span>}\n              <span className=\"whitespace-pre\">{line || \" \"}{\"\\n\"}</span>\n            </span>\n          ))}\n        </code>\n      </pre>\n    </figure>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "streaming-text",
+  "title": "Streaming Text",
+  "group": "AI",
+  "description": "Types out model output smoothly as chunks arrive.",
+  "files": [
+    {
+      "path": "streaming-text.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface StreamingTextProps {\n  /** The text so far. Keep appending to it as chunks arrive. */\n  text: string;\n  /** Shows the caret while more text is expected. */\n  streaming?: boolean;\n  /** Types the text out at a steady pace instead of jumping chunk by chunk. */\n  smooth?: boolean;\n  /** Characters per second when smooth. */\n  speed?: number;\n  onDone?: () => void;\n  className?: string;\n}\n\nexport function StreamingText({ text, streaming, smooth = true, speed = 90, onDone, className }: StreamingTextProps) {\n  const [count, setCount] = React.useState(smooth ? 0 : text.length);\n  const position = React.useRef(count);\n  const done = React.useRef(onDone);\n  done.current = onDone;\n\n  const latest = React.useRef(text);\n  latest.current = text;\n  const pending = smooth && count !== text.length;\n\n  const [still, setStill] = React.useState(false);\n  React.useEffect(() => setStill(window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches), []);\n\n  const live = React.useRef(false);\n  if (streaming) live.current = true;\n\n  const stillLength = still ? text.length : 0;\n\n  // One loop runs while text is waiting, so very fast chunks never restart it.\n  React.useEffect(() => {\n    if (!smooth) return;\n    if (still) {\n      position.current = latest.current.length;\n      setCount(position.current);\n      return;\n    }\n    if (!pending) return;\n    let frame = 0, last = performance.now();\n    const step = (now: number) => {\n      const full = latest.current.length;\n      if (position.current > full) position.current = 0;\n      // For live streams it speeds up when behind, so a fast model is never held back.\n      const rate = live.current ? Math.max(speed, (full - position.current) * 3) : speed;\n      position.current = Math.min(full, position.current + (Math.max(0, now - last) / 1000) * rate);\n      last = now;\n      setCount(Math.floor(position.current));\n      frame = requestAnimationFrame(step);\n    };\n    frame = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(frame);\n  }, [pending, smooth, speed, still, stillLength]);\n\n  const shown = smooth ? count : text.length;\n  const complete = !streaming && shown >= text.length;\n  React.useEffect(() => { if (complete && text) done.current?.(); }, [complete, text]);\n\n  return (\n    <span data-slot=\"dd-streaming-text\" aria-busy={!complete} className={cn(\"whitespace-pre-wrap break-words\", className)}>\n      <span aria-hidden={!complete}>{text.slice(0, shown)}</span>\n      {!complete && <span aria-hidden=\"true\" className=\"ml-0.5 inline-block h-[1.1em] w-[3px] animate-pulse rounded-full bg-dd-accent align-text-bottom\" />}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

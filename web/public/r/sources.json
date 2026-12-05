@@ -1,0 +1,17 @@
+{
+  "name": "sources",
+  "title": "Sources",
+  "group": "AI",
+  "description": "Citation markers and an expandable source list.",
+  "files": [
+    {
+      "path": "sources.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface Source { title: string; url: string; snippet?: string }\n\n// Source links often come from model or web output, so only web addresses are linked.\nconst safe = (url: string) => (/^(https?:\\/\\/|\\/(?!\\/)|#)/i.test(url) ? url : undefined);\nconst host = (url: string) => { try { return new URL(url).hostname.replace(/^www\\./, \"\"); } catch { return url; } };\n\nexport function Sources({ items, defaultOpen = false, className }: { items: Source[]; defaultOpen?: boolean; className?: string }) {\n  const id = React.useId();\n  const [open, setOpen] = React.useState(defaultOpen);\n  return (\n    <div data-slot=\"dd-sources\" className={cn(\"grid w-full grid-cols-[minmax(0,1fr)] justify-items-start text-left text-dd-text\", className)}>\n      <button type=\"button\" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className=\"inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-bold shadow-dd-raised-sm aria-expanded:shadow-dd-inset focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-dd-accent-ink\">\n        {items.length} {items.length === 1 ? \"source\" : \"sources\"}<span aria-hidden=\"true\" className={cn(\"transition-transform duration-300\", open && \"rotate-180\")}>▾</span>\n      </button>\n      <div id={id} className={cn(\"grid w-full transition-[grid-template-rows,visibility] duration-350 ease-dd-out\", open ? \"visible grid-rows-[1fr]\" : \"invisible grid-rows-[0fr]\")}>\n        <div className=\"overflow-hidden\">\n          <ol className=\"grid grid-cols-[minmax(0,1fr)] gap-3 p-2 pt-3\">\n            {items.map((s, i) => (\n              <li key={`${s.url}-${i}`} className=\"flex gap-3 rounded-2xl p-3 shadow-dd-raised-sm\">\n                <Citation index={i + 1} source={s} />\n                <span className=\"grid min-w-0 gap-0.5\">\n                  <a href={safe(s.url)} target=\"_blank\" rel=\"noopener noreferrer\" className=\"truncate rounded text-[13px] font-bold hover:text-dd-accent-ink focus-visible:outline-2 focus-visible:outline-dd-accent-ink\">{s.title}</a>\n                  <span className=\"truncate text-xs text-dd-muted\">{host(s.url)}</span>\n                  {s.snippet && <span className=\"line-clamp-2 text-xs text-dd-muted\">{s.snippet}</span>}\n                </span>\n              </li>\n            ))}\n          </ol>\n        </div>\n      </div>\n    </div>\n  );\n}\n\n/** A numbered marker to place inside answer text. */\nexport function Citation({ index, source }: { index: number; source: Source }) {\n  return (\n    <a data-slot=\"dd-citation\" href={safe(source.url)} target=\"_blank\" rel=\"noopener noreferrer\" title={source.title} aria-label={`Source ${index}: ${source.title}`}\n      className=\"mx-0.5 inline-grid h-5 min-w-5 shrink-0 place-items-center rounded-md px-1 align-text-top text-[11px] font-extrabold text-dd-accent-ink shadow-dd-raised-sm transition-transform duration-200 ease-dd-spring hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-dd-accent-ink\">{index}</a>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}
