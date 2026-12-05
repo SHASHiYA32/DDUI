@@ -1,18 +1,18 @@
 "use client";
 import * as React from "react";
-import { Avatar, AvatarGroup } from "@/components/dd/avatar";
-import { Badge } from "@/components/dd/badge";
-import { Button } from "@/components/dd/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/dd/card";
-import { DropdownMenu } from "@/components/dd/dropdown-menu";
-import { Input } from "@/components/dd/input";
-import { Progress, ProgressRing } from "@/components/dd/progress";
-import { Select } from "@/components/dd/select";
-import { Slider } from "@/components/dd/slider";
-import { StatCard } from "@/components/dd/stat-card";
-import { Switch } from "@/components/dd/switch";
-import { Tabs } from "@/components/dd/tabs";
-import { toast } from "@/components/dd/toast";
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Progress, ProgressRing } from "@/components/ui/progress";
+import { Select } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { StatCard } from "@/components/ui/stat-card";
+import { Switch } from "@/components/ui/switch";
+import { Tabs } from "@/components/ui/tabs";
+import { toast } from "@/components/ui/toast";
 import { people, SaveButton } from "./demos";
 
 const ranges = {
@@ -30,7 +30,7 @@ export function Showcase() {
     <div className="showcase">
       <div className="showcase-bar">
         <div><h2>Store overview</h2><p>Sample data. Everything here works.</p></div>
-        <Tabs label="Time range" value={range} onValueChange={(v) => setRange(v as keyof typeof ranges)} items={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} />
+        <Tabs className="w-auto" label="Time range" value={range} onValueChange={(v) => setRange(v as keyof typeof ranges)} items={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} />
         <DropdownMenu align="end" label="Export ▾" items={[{ label: "CSV file", onSelect: () => toast({ title: "CSV export started" }) }, { label: "PDF report", onSelect: () => toast({ title: "PDF export started" }) }]} />
       </div>
       <div className="showcase-stats">

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import * as React from "react";
 import index from "@/lib/generated/index.json";
-import { Input } from "@/components/dd/input";
+import { Input } from "@/components/ui/input";
 import { docs } from "./demos";
 
 export function Gallery() {

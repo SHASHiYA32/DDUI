@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { Button } from "@/components/dd/button";
-import { Tooltip } from "@/components/dd/tooltip";
+import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export const accents = ["indigo", "ocean", "emerald", "coral", "violet"] as const;
 
@@ -32,7 +32,7 @@ export function ModeToggle() {
   const dark = mode === "dark";
   const mask = React.useId();
   return (
-    <Tooltip side="bottom" content={dark ? "Switch to light" : "Switch to dark"}>
+    <Tooltip contentClassName="left-auto right-0 translate-x-0" side="bottom" content={dark ? "Switch to light" : "Switch to dark"}>
       <Button size="icon" aria-label="Dark mode" aria-pressed={dark} onClick={() => apply("mode", dark ? "light" : "dark")}>
         <svg className="mode-icon" data-dark={dark || undefined} viewBox="0 0 24 24" aria-hidden="true">
           <mask id={mask}><rect width="24" height="24" fill="#fff" /><circle className="mode-icon__bite" cx="17" cy="7" r="7" fill="#000" /></mask>

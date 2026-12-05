@@ -1,0 +1,19 @@
+{
+  "name": "utils",
+  "title": "Utils",
+  "group": "Core",
+  "hidden": true,
+  "description": "The cn class helper.",
+  "files": [
+    {
+      "path": "utils.ts",
+      "type": "lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": []
+}

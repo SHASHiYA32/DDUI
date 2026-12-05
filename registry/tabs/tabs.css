@@ -1,8 +1,0 @@
-.dd-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; color: var(--dd-text); }
-.dd-tabs__list { position: relative; display: flex; justify-self: start; max-width: 100%; overflow-x: auto; padding: 5px; gap: 2px; border-radius: 16px; box-shadow: var(--dd-inset); }
-.dd-tabs__pill { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 12px; background: var(--dd-bg); box-shadow: var(--dd-raised-sm); transition: transform 420ms var(--dd-spring), width 320ms var(--dd-ease); }
-.dd-tabs__list button { position: relative; flex: none; padding: 9px 16px; border: 0; border-radius: 12px; background: transparent; color: var(--dd-muted); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: color 200ms; }
-.dd-tabs__list button:focus-visible { outline-offset: -2px; }
-.dd-tabs__list button:hover, .dd-tabs__list button[aria-selected="true"] { color: var(--dd-accent-ink); }
-.dd-tabs__panel { text-align: left; font-size: 15px; line-height: 1.6; border-radius: 10px; animation: dd-panel 360ms var(--dd-ease); }
-@keyframes dd-panel { from { opacity: 0; transform: translateY(8px); } }

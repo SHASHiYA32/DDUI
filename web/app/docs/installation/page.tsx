@@ -3,25 +3,22 @@ export const metadata = { title: "Installation" };
 export default function Page() {
   return (<>
     <h1>Installation</h1>
-    <p className="lead">Run these inside an existing React or Next.js project.</p>
-    <h2>Create the config</h2><Command args="init" />
-    <h2>Add components</h2>
-    <p>The shared theme is added automatically.</p>
-    <Command args="add button input dialog" />
-    <p>Or take everything:</p>
-    <Command args="add --all" />
-    <h2>Paint the page</h2>
-    <p>Neumorphism needs the page to share the component surface color.</p>
-    <Code title="globals.css">{`body {
-  background: var(--dd-bg);
-  color: var(--dd-text);
-}`}</Code>
+    <p className="lead">For a React or Next.js project that uses Tailwind CSS v4.</p>
+    <h2>Set up once</h2>
+    <p>This adds the theme to your global CSS and writes <code>ddui.json</code>.</p>
+    <Command args="init" />
+    <h2>Add only what you need</h2>
+    <p>Each component is one file in <code>components/ui</code>. Shared helpers go to <code>lib</code>.</p>
+    <Command args="add button" />
+    <p>Name several to add them together:</p>
+    <Command args="add input dialog toast" />
     <h2>Use it</h2>
-    <Code title="page.tsx">{`import { Button } from "@/components/dd/button";
+    <Code title="page.tsx">{`import { Button } from "@/components/ui/button";
 
 export default function Page() {
   return <Button variant="solid">Get started</Button>;
 }`}</Code>
-    <p>If your project has no <code>@/</code> alias, use a relative path. TypeScript projects without a CSS type declaration need <code>declare module "*.css";</code> (Next.js and Vite include it).</p>
+    <h2>Already using shadcn/ui?</h2>
+    <p>Files with the same name are skipped. To keep both, choose another folder: <code>ddui init --dir components/dd</code>.</p>
   </>);
 }

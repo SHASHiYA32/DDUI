@@ -1,5 +1,5 @@
 "use client";
-import { Tabs } from "@/components/dd/tabs";
+import { Tabs } from "@/components/ui/tabs";
 import { docs } from "./demos";
 import { Code, Command } from "./code";
 import sources from "@/lib/generated/sources.json";

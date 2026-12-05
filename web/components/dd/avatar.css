@@ -1,9 +1,0 @@
-.dd-avatar { position: relative; flex: none; display: inline-grid; place-items: center; border-radius: 50%; padding: 3px; background: var(--dd-bg); box-shadow: var(--dd-raised-sm); color: var(--dd-accent-ink); font-weight: 800; transition: transform 320ms var(--dd-spring), margin 320ms var(--dd-spring); }
-.dd-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.dd-avatar i { position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; border-radius: 50%; border: 2px solid var(--dd-bg); background: var(--dd-muted); }
-.dd-avatar i[data-status="online"] { background: #10b981; }
-.dd-avatar i[data-status="away"] { background: #f59e0b; }
-.dd-avatars { display: inline-flex; padding-left: 7px; }
-.dd-avatars .dd-avatar { margin-left: -7px; }
-.dd-avatars:hover .dd-avatar { margin-left: -2px; }
-.dd-avatars .dd-avatar:hover { transform: translateY(-5px); z-index: 1; }

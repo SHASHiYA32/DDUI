@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { Button } from "@/components/dd/button";
-import { Tabs } from "@/components/dd/tabs";
+import { Button } from "@/components/ui/button";
+import { Tabs } from "@/components/ui/tabs";
 
 export function Code({ children, title = "Code" }: { children: string; title?: string }) {
   const [done, setDone] = React.useState(false);

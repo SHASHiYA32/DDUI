@@ -10,13 +10,13 @@ export default function Home() {
       <section className="hero">
         <div>
           <h1>Soft interfaces for serious products.</h1>
-          <p>{index.components.length} animated React components in a clean neumorphic style, with light mode, dark mode and five color themes. The source is copied into your project, so you own it.</p>
+          <p>{index.components.length} animated React components in a clean neumorphic style, with light mode, dark mode and five color themes. Install only the ones you need: each is a single file you own.</p>
           <div className="row">
             <Link className="cta cta-solid" href="/docs/components">Browse components</Link>
             <Link className="cta" href="/docs/installation">Get started</Link>
           </div>
         </div>
-        <Command args="add --all" />
+        <Command args="add button" />
       </section>
       <Showcase />
       <section className="section">

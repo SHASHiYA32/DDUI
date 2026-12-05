@@ -1,9 +1,0 @@
-.dd-otp { display: grid; gap: 10px; max-width: 100%; color: var(--dd-text); text-align: left; }
-.dd-otp label { font-size: 14px; font-weight: 650; }
-.dd-otp__wrap { position: relative; display: flex; gap: 10px; }
-.dd-otp input { position: absolute; inset: 0; z-index: 1; width: 100%; opacity: 0; font-size: 16px; cursor: text; }
-.dd-otp__wrap span { display: grid; place-items: center; width: 46px; min-width: 0; flex: 0 1 46px; height: 54px; border-radius: 14px; box-shadow: var(--dd-raised-sm); font-size: 22px; font-weight: 750; transition: box-shadow 220ms var(--dd-ease), transform 300ms var(--dd-spring); }
-.dd-otp__wrap span[data-filled] { box-shadow: var(--dd-inset); color: var(--dd-accent-ink); }
-.dd-otp__wrap span[data-active] { box-shadow: var(--dd-inset), 0 0 0 2px var(--dd-accent-ink); transform: translateY(-3px); }
-.dd-otp b { animation: dd-pop 320ms var(--dd-spring); }
-@keyframes dd-pop { from { opacity: 0; transform: scale(0.3); } }

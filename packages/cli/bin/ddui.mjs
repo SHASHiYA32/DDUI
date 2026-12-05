@@ -1,24 +1,27 @@
 #!/usr/bin/env node
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
-import { join, dirname, resolve, relative, isAbsolute, basename } from "node:path";
+import { join, dirname, resolve, relative, isAbsolute, basename, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG = "ddui.json";
 const NAME = /^[a-z0-9-]+$/;
+const START = "/* ddui:start */";
+const END = "/* ddui:end */";
 const color = (n, s) => (process.stdout.isTTY ? `\x1b[${n}m${s}\x1b[0m` : s);
 
 const HELP = `
 ${color(35, "DD/UI")}  copy soft UI React components into your project
 
-  ddui init                 create ${CONFIG}
-  ddui add <name...>        add components
+  ddui init                 add the theme to your global CSS and create ${CONFIG}
+  ddui add <name...>        add only the components you name
   ddui add --all            add every component
   ddui list                 show available components
 
 Options
   --cwd <dir>               project folder (default: current folder)
+  --css <file>              your global CSS file, used by init
   --dir <path>              component folder, used by init
   --registry <url>          load components from a hosted registry
   --overwrite               replace files that already exist
@@ -27,6 +30,8 @@ Options
 
 class UserError extends Error {}
 const exists = (p) => access(p).then(() => true, () => false);
+const read = (p) => readFile(p, "utf8").catch(() => null);
+const posix = (p) => p.split(sep).join("/");
 
 function parse(argv) {
   const opts = { cwd: process.cwd(), overwrite: false, all: false };
@@ -35,7 +40,7 @@ function parse(argv) {
     const a = argv[i];
     if (a === "--overwrite") opts.overwrite = true;
     else if (a === "--all") opts.all = true;
-    else if (["--cwd", "--dir", "--registry"].includes(a)) {
+    else if (["--cwd", "--css", "--dir", "--registry"].includes(a)) {
       const value = argv[++i];
       if (!value || value.startsWith("-")) throw new UserError(`${a} needs a value.`);
       opts[a.slice(2)] = value;
@@ -49,9 +54,9 @@ function parse(argv) {
 }
 
 async function readConfig(cwd) {
-  const file = join(cwd, CONFIG);
-  if (!(await exists(file))) return null;
-  try { return JSON.parse(await readFile(file, "utf8")); }
+  const text = await read(join(cwd, CONFIG));
+  if (text === null) return null;
+  try { return JSON.parse(text); }
   catch { throw new UserError(`${CONFIG} is not valid JSON. Fix it or delete it and run "ddui init".`); }
 }
 
@@ -63,21 +68,6 @@ function inside(cwd, ...parts) {
   return target;
 }
 
-async function init(opts) {
-  if (!(await exists(join(opts.cwd, "package.json"))))
-    throw new UserError("No package.json here. Run this inside a React or Next.js project.");
-  if ((await readConfig(opts.cwd)) && !opts.overwrite) {
-    console.log(`${CONFIG} already exists. Use --overwrite to replace it.`);
-    return;
-  }
-  const dir = opts.dir ?? ((await exists(join(opts.cwd, "src"))) ? "src/components/dd" : "components/dd");
-  inside(opts.cwd, dir);
-  const config = { componentsDir: dir, ...(opts.registry && { registry: opts.registry }) };
-  await writeFile(join(opts.cwd, CONFIG), JSON.stringify(config, null, 2) + "\n");
-  console.log(`${color(32, "Created")} ${CONFIG}  (components go to ${dir})`);
-  console.log(`Next: npx ddui-cli add button`);
-}
-
 async function load(name, registry) {
   if (registry) {
     const url = `${registry.replace(/\/+$/, "")}/${name}.json`;
@@ -86,58 +76,121 @@ async function load(name, registry) {
     if (!res.ok) throw new UserError(`Registry returned ${res.status} for ${url}`);
     return res.json();
   }
-  const file = join(pkgRoot, "registry", `${name}.json`);
-  if (!(await exists(file))) throw new UserError(`"${name}" is not a component. Run "ddui list".`);
-  return JSON.parse(await readFile(file, "utf8"));
+  const text = await read(join(pkgRoot, "registry", `${name}.json`));
+  if (text === null) throw new UserError(`"${name}" is not a component. Run "ddui list".`);
+  return JSON.parse(text);
 }
 
-function installer(cwd, files) {
-  if (files.pnpm) return ["pnpm", ["add"]];
-  if (files.yarn) return ["yarn", ["add"]];
-  if (files.bun) return ["bun", ["add"]];
-  return ["npm", ["install"]];
+async function findCss(cwd, wanted) {
+  const candidates = wanted ? [wanted] : ["app/globals.css", "src/app/globals.css", "styles/globals.css", "src/styles/globals.css", "src/index.css", "src/style.css", "app/app.css"];
+  for (const file of candidates) {
+    const text = await read(inside(cwd, file));
+    if (text !== null) return { file, text };
+  }
+  throw new UserError(wanted ? `${wanted} does not exist.` : "Could not find your global CSS file. Run: ddui init --css path/to/globals.css");
+}
+
+async function init(opts) {
+  if (!(await exists(join(opts.cwd, "package.json")))) throw new UserError("No package.json here. Run this inside a React or Next.js project.");
+  const found = await readConfig(opts.cwd);
+  const old = found?.css ? found : null; // configs from 0.2 and earlier are replaced
+  const { file, text } = await findCss(opts.cwd, opts.css ?? old?.css);
+  if (!/@import\s+["']tailwindcss/.test(text))
+    throw new UserError(`${file} does not import Tailwind CSS v4. DD/UI needs it, with this line in the file: @import "tailwindcss";\nSetup guide: https://tailwindcss.com/docs/installation`);
+
+  const src = await exists(join(opts.cwd, "src"));
+  const config = {
+    css: file,
+    componentsDir: opts.dir ?? old?.componentsDir ?? (src ? "src/components/ui" : "components/ui"),
+    libDir: old?.libDir ?? (src ? "src/lib" : "lib"),
+    ...((opts.registry ?? old?.registry) && { registry: opts.registry ?? old?.registry }),
+  };
+  inside(opts.cwd, config.componentsDir);
+  inside(opts.cwd, config.libDir);
+
+  const { css } = await load("theme", config.registry);
+  const block = `${START}\n${css.trim()}\n${END}\n`;
+  const from = text.indexOf(START), to = text.indexOf(END);
+  if (from >= 0 && to > from) {
+    if (opts.overwrite) {
+      await writeFile(inside(opts.cwd, file), text.slice(0, from) + block.trimEnd() + text.slice(to + END.length));
+      console.log(`${color(32, "Updated")} theme in ${file}`);
+    } else console.log(`${color(33, "Kept")}    theme already in ${file}`);
+  } else {
+    await writeFile(inside(opts.cwd, file), `${text.trimEnd()}\n\n${block}`);
+    console.log(`${color(32, "Added")}   theme to ${file}`);
+  }
+  await writeFile(join(opts.cwd, CONFIG), JSON.stringify(config, null, 2) + "\n");
+  return config;
+}
+
+/** Points "@/lib/..." imports at wherever lib really is in this project. */
+async function imports(cwd, config, target, content) {
+  const tsconfig = (await read(join(cwd, "tsconfig.json"))) ?? (await read(join(cwd, "jsconfig.json"))) ?? "";
+  const alias = tsconfig.match(/"@\/\*"\s*:\s*\[\s*"([^"]*)\*"/);
+  const base = alias ? resolve(cwd, alias[1]) : null;
+  return content.replace(/"@\/lib\/([a-z-]+)"/g, (_, name) => {
+    const lib = resolve(cwd, config.libDir, name);
+    if (base) {
+      const rel = relative(base, lib);
+      if (!rel.startsWith("..")) return `"@/${posix(rel)}"`;
+    }
+    const rel = posix(relative(dirname(target), lib));
+    return `"${rel.startsWith(".") ? rel : `./${rel}`}"`;
+  });
+}
+
+async function install(cwd, wanted) {
+  const pkg = JSON.parse((await read(join(cwd, "package.json"))) ?? "{}");
+  const have = { ...pkg.dependencies, ...pkg.devDependencies };
+  const list = wanted.filter((d) => !have[d]);
+  if (!list.length) return;
+  if (!list.every((d) => /^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(@[\w.^~-]+)?$/.test(d)))
+    throw new UserError("The registry listed an invalid dependency name.");
+  const [pm, verb] = (await exists(join(cwd, "pnpm-lock.yaml"))) ? ["pnpm", "add"]
+    : (await exists(join(cwd, "yarn.lock"))) ? ["yarn", "add"]
+    : (await exists(join(cwd, "bun.lock"))) || (await exists(join(cwd, "bun.lockb"))) ? ["bun", "add"]
+    : ["npm", "install"];
+  console.log(`Installing ${list.join(", ")}`);
+  const run = spawnSync(pm, [verb, ...list], { cwd, stdio: "inherit", shell: process.platform === "win32" });
+  if (run.status !== 0) throw new UserError(`Install failed. Run: ${pm} ${verb} ${list.join(" ")}`);
 }
 
 async function add(names, opts) {
-  if (!names.length && !opts.all) throw new UserError('Name a component, for example "ddui add button", or use --all.');
+  if (!names.length && !opts.all) throw new UserError('Name a component, for example "ddui add button".');
   let config = await readConfig(opts.cwd);
-  if (!config) { await init(opts); config = await readConfig(opts.cwd); }
+  if (!config?.css) config = await init({ ...opts, overwrite: false, dir: opts.dir ?? undefined });
   const registry = opts.registry ?? config.registry;
-  const deps = new Set();
-
   if (opts.all) names = (await load("index", registry)).components.map((c) => c.name);
+
+  const asked = new Set(names);
   const queue = [...names];
   const seen = new Set();
+  const deps = new Set();
   while (queue.length) {
     const name = queue.shift();
     if (seen.has(name)) continue;
     seen.add(name);
     if (!NAME.test(name)) throw new UserError(`"${name}" is not a valid component name.`);
     const item = await load(name, registry);
-    queue.unshift(...(item.registryDependencies ?? []));
+    queue.push(...(item.registryDependencies ?? []));
+    for (const d of item.dependencies ?? []) deps.add(d);
     for (const file of item.files) {
-      const target = inside(opts.cwd, config.componentsDir, basename(file.path));
-      const shown = relative(opts.cwd, target);
-      if ((await exists(target)) && !opts.overwrite) { console.log(`${color(33, "Skipped")} ${shown} (exists)`); continue; }
+      const target = inside(opts.cwd, file.type === "lib" ? config.libDir : config.componentsDir, basename(file.path));
+      const shown = posix(relative(opts.cwd, target));
+      const current = await read(target);
+      // Shared lib files are never overwritten unless you ask for them by name.
+      if (current !== null && !(opts.overwrite && asked.has(name))) {
+        console.log(`${color(33, "Skipped")} ${shown} (exists)`);
+        if (name === "utils" && !/\bcn\b/.test(current)) console.log(color(33, `Note: ${shown} has no cn() function. Add it, or the components will not compile.`));
+        continue;
+      }
       await mkdir(dirname(target), { recursive: true });
-      await writeFile(target, file.content);
+      await writeFile(target, await imports(opts.cwd, config, target, file.content));
       console.log(`${color(32, "Added")}   ${shown}`);
     }
-    for (const d of item.dependencies ?? []) deps.add(d);
   }
-
-  if (deps.size) {
-    const list = [...deps];
-    if (!list.every((d) => /^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(@[\w.^~-]+)?$/.test(d)))
-      throw new UserError("The registry listed an invalid dependency name.");
-    const [pm, base] = installer(opts.cwd, {
-      pnpm: await exists(join(opts.cwd, "pnpm-lock.yaml")),
-      yarn: await exists(join(opts.cwd, "yarn.lock")),
-      bun: (await exists(join(opts.cwd, "bun.lock"))) || (await exists(join(opts.cwd, "bun.lockb"))),
-    });
-    const run = spawnSync(pm, [...base, ...list], { cwd: opts.cwd, stdio: "inherit", shell: process.platform === "win32" });
-    if (run.status !== 0) throw new UserError(`Install failed. Run: ${pm} ${base[0]} ${list.join(" ")}`);
-  }
+  await install(opts.cwd, [...deps]);
 }
 
 async function list(opts) {
@@ -150,7 +203,7 @@ try {
   const { command, args, opts } = parse(process.argv.slice(2));
   if (opts.version) console.log(JSON.parse(await readFile(join(pkgRoot, "package.json"), "utf8")).version);
   else if (opts.help || !command) console.log(HELP);
-  else if (command === "init") await init(opts);
+  else if (command === "init") { await init(opts); console.log("Next: npx ddui-cli@latest add button"); }
   else if (command === "add") await add(args, opts);
   else if (command === "list") await list(opts);
   else throw new UserError(`Unknown command "${command}". Run "ddui --help".`);

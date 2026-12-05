@@ -8,12 +8,12 @@ export default function Page() {
     <div className="row"><Accents /><ModeToggle /></div>
     <h2>Mode and color</h2>
     <Code title="HTML">{`<html data-mode="dark" data-accent="ocean">`}</Code>
-    <p>Modes are <code>light</code> and <code>dark</code>; a <code>dark</code> class works too. Colors are <code>indigo</code>, <code>ocean</code>, <code>emerald</code>, <code>coral</code> and <code>violet</code>.</p>
+    <p>Without these attributes, the mode follows the system setting. Modes are <code>light</code> and <code>dark</code>; the same class names work too. Colors are <code>indigo</code>, <code>ocean</code>, <code>emerald</code>, <code>coral</code> and <code>violet</code>.</p>
     <h2>Switch at runtime</h2>
     <Code title="theme.ts">{`document.documentElement.dataset.mode = "dark";
 document.documentElement.dataset.accent = "coral";`}</Code>
     <h2>Your brand color</h2>
-    <p>Add this after the DD/UI styles. Check contrast against white for the first two values.</p>
+    <p>Add this after the DD/UI block in your global CSS. Check contrast against white for the first two values.</p>
     <Code title="globals.css">{`:root[data-accent="brand"] {
   --dd-accent: #1d4ed8;
   --dd-accent-2: #1e40af;

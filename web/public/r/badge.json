@@ -6,15 +6,14 @@
   "files": [
     {
       "path": "badge.tsx",
-      "content": "import * as React from \"react\";\nimport { cx } from \"./dd-utils\";\nimport \"./dd-theme.css\";\nimport \"./badge.css\";\n\nexport interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {\n  tone?: \"accent\" | \"success\" | \"warning\" | \"danger\" | \"neutral\";\n  /** Adds a pulsing status dot. */\n  live?: boolean;\n}\n\nexport function Badge({ tone = \"accent\", live, className, children, ...props }: BadgeProps) {\n  return <span {...props} className={cx(\"dd-badge\", className)} data-tone={tone}>{live && <i aria-hidden=\"true\" />}{children}</span>;\n}\n"
-    },
-    {
-      "path": "badge.css",
-      "content": ".dd-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; box-shadow: var(--dd-raised-sm); background: var(--dd-bg); color: var(--dd-accent-ink); font-size: 12px; font-weight: 750; line-height: 1.2; }\n.dd-badge[data-tone=\"success\"] { color: var(--dd-success); }\n.dd-badge[data-tone=\"warning\"] { color: var(--dd-warning); }\n.dd-badge[data-tone=\"danger\"] { color: var(--dd-danger); }\n.dd-badge[data-tone=\"neutral\"] { color: var(--dd-muted); }\n.dd-badge i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }\n.dd-badge i::after { content: \"\"; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: dd-pulse 1.8s ease-out infinite; }\n@keyframes dd-pulse { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }\n"
+      "type": "ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nexport const badgeVariants = cva(\"inline-flex items-center gap-2 rounded-full bg-dd-bg px-3 py-1.5 text-xs font-bold leading-tight shadow-dd-raised-sm\", {\n  variants: { tone: { accent: \"text-dd-accent-ink\", success: \"text-dd-success\", warning: \"text-dd-warning\", danger: \"text-dd-danger\", neutral: \"text-dd-muted\" } },\n  defaultVariants: { tone: \"accent\" },\n});\n\nexport interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {\n  /** Adds a pulsing status dot. */\n  live?: boolean;\n}\n\nexport function Badge({ tone, live, className, children, ...props }: BadgeProps) {\n  return (\n    <span data-slot=\"dd-badge\" {...props} className={cn(badgeVariants({ tone }), className)}>\n      {live && <i aria-hidden=\"true\" className=\"relative size-2 rounded-full bg-current after:absolute after:inset-0 after:animate-dd-pulse after:rounded-full after:bg-inherit\" />}\n      {children}\n    </span>\n  );\n}\n"
     }
   ],
-  "dependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
   "registryDependencies": [
-    "theme"
+    "utils"
   ]
 }

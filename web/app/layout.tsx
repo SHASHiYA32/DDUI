@@ -1,10 +1,9 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
-import "@/components/dd/dd-theme.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Header } from "@/components/site/header";
-import { Toaster } from "@/components/dd/toast";
+import { Toaster } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
   title: { default: "DD/UI: soft UI components for React", template: "%s | DD/UI" },
