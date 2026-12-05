@@ -17,7 +17,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   const [shown, setShown] = React.useState(false);
   const note = error || hint;
   return (
-    <div data-slot="dd-input" className={cn("grid w-full gap-2 text-left text-dd-text", className)}>
+    <div data-slot="dd-input" className={cn("grid w-full grid-cols-[minmax(0,1fr)] gap-2 text-left text-dd-text", className)}>
       <label htmlFor={field} className="text-sm font-semibold">{label}</label>
       <div className={cn("group flex h-12 items-center gap-2.5 rounded-[14px] bg-dd-bg px-4 shadow-dd-inset ring-0 ring-dd-accent-ink transition duration-200 focus-within:ring-2", error && "animate-dd-shake ring-2 ring-dd-danger focus-within:ring-dd-danger")}>
         {icon && <span aria-hidden="true" className="flex text-dd-muted transition duration-300 ease-dd-spring group-focus-within:scale-110 group-focus-within:text-dd-accent-ink">{icon}</span>}

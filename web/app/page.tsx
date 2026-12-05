@@ -1,27 +1,20 @@
 import Link from "next/link";
 import index from "@/lib/generated/index.json";
-import { Command, Code } from "@/components/site/code";
+import { Code, Command } from "@/components/site/code";
+import { Hero } from "@/components/site/hero";
+import { Email } from "@/components/site/email";
+import { LogoMark } from "@/components/site/logo";
 import { Showcase } from "@/components/site/showcase";
 import { Accents, ModeToggle } from "@/components/site/theme";
 
 export default function Home() {
   return (
     <main className="home">
-      <section className="hero">
-        <div>
-          <h1>Soft interfaces for serious products.</h1>
-          <p>{index.components.length} animated React components in a clean neumorphic style, with light mode, dark mode and five color themes. Install only the ones you need: each is a single file you own.</p>
-          <div className="row">
-            <Link className="cta cta-solid" href="/docs/components">Browse components</Link>
-            <Link className="cta" href="/docs/installation">Get started</Link>
-          </div>
-        </div>
-        <Command args="add button" />
-      </section>
+      <Hero />
       <Showcase />
       <section className="section">
         <h2>Every component</h2>
-        <p>Built for forms, dashboards and settings screens.</p>
+        <p>Built for AI apps, forms, dashboards and settings screens.</p>
         <ul className="index">
           {index.components.map((c) => <li key={c.name}><Link href={`/docs/components/${c.name}`}><strong>{c.title}</strong><span>{c.description}</span></Link></li>)}
         </ul>
@@ -34,7 +27,17 @@ export default function Home() {
         </div>
         <Code title="app/layout.tsx">{`<html data-mode="dark" data-accent="emerald">`}</Code>
       </section>
-      <footer>DD/UI is open source in the making.</footer>
+      <section className="section split">
+        <div>
+          <h2>Add your first component</h2>
+          <p>Run init once, then add components one at a time.</p>
+        </div>
+        <Command args="add button" />
+      </section>
+      <footer className="flex flex-wrap items-center justify-between gap-4">
+        <span className="flex items-center gap-3"><LogoMark size={28} />DD/UI</span>
+        <span className="flex flex-wrap gap-x-5 gap-y-1"><Link href="/docs/feedback">Suggest or report a bug</Link><Email /></span>
+      </footer>
     </main>
   );
 }

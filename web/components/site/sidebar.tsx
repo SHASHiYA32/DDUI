@@ -34,6 +34,10 @@ export function Sidebar() {
             .map((c) => link(c.title, `/docs/components/${c.name}`))}
         </div>
       ))}
+      <div>
+        <h2>Help</h2>
+        {link("Feedback and bugs", "/docs/feedback")}
+      </div>
       {/* <div>
         <h2>Maintain</h2>
         {link("Add a component", "/docs/new-component")}

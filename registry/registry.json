@@ -187,6 +187,87 @@
       ]
     },
     {
+      "name": "autonomy-dial",
+      "title": "Autonomy Dial",
+      "group": "Next generation",
+      "description": "Choose how much an AI agent may do on its own, with the permissions spelled out.",
+      "files": [
+        "ui/autonomy-dial.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "hooks"
+      ]
+    },
+    {
+      "name": "change-review",
+      "title": "Change Review",
+      "group": "Next generation",
+      "description": "Accept or reject an AI's edits one by one inside the text.",
+      "files": [
+        "ui/change-review.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "checkpoint-rail",
+      "title": "Checkpoint Rail",
+      "group": "Next generation",
+      "description": "Agent history you can preview and rewind, with warnings for permanent steps.",
+      "files": [
+        "ui/checkpoint-rail.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "hooks"
+      ]
+    },
+    {
+      "name": "confidence-text",
+      "title": "Confidence Text",
+      "group": "Next generation",
+      "description": "Flags the doubtful claims in an answer.",
+      "files": [
+        "ui/confidence-text.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "hooks"
+      ]
+    },
+    {
+      "name": "freshness",
+      "title": "Freshness",
+      "group": "Next generation",
+      "description": "A ring that drains as data goes stale.",
+      "files": [
+        "ui/freshness.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "hold-button",
+      "title": "Hold Button",
+      "group": "Next generation",
+      "description": "Press and hold to confirm risky actions.",
+      "files": [
+        "ui/hold-button.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "button",
       "title": "Button",
       "group": "Actions",

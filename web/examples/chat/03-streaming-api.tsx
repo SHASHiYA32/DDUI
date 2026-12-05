@@ -28,7 +28,7 @@ async function demoReply(messages: Message[], signal: AbortSignal) {
 export default function Example() {
   const [messages, setMessages] = React.useState<Message[]>([]);
   const [loading, setLoading] = React.useState(false);
-  const controller = React.useRef<AbortController>(null);
+  const controller = React.useRef<AbortController | null>(null);
   React.useEffect(() => () => controller.current?.abort(), []);
 
   async function send(text: string) {

@@ -3,10 +3,82 @@ import { examples } from "@/lib/generated/examples";
 import type { Doc } from "./demos";
 
 type Row = [string, string, string];
+
+const MissingDemo = () => null;
+
 // The first example doubles as the preview; its code is the usage sample.
-const ai = (name: string, props: Row[], preview = 0): Doc => ({ demo: examples[name][preview].demo, code: examples[name][preview].code, examples: examples[name], props });
+const ai = (name: string, props: Row[], preview = 0): Doc => {
+  const list = examples?.[name] ?? [];
+  const item = list[preview] ?? list[0];
+
+  if (!item) {
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        `[aiDocs] Missing generated example for "${name}" (preview index ${preview}). Check "@/lib/generated/examples".`
+      );
+    }
+
+    return {
+      demo: MissingDemo,
+      code: "",
+      examples: list,
+      props,
+    };
+  }
+
+  return {
+    demo: item.demo ?? MissingDemo,
+    code: item.code,
+    examples: list,
+    props,
+  };
+};
 
 export const aiDocs: Record<string, Doc> = {
+  toast: ai("toast", [
+    ["toast(options)", "title, description, tone, duration", "duration: Infinity keeps it open."],
+    ["position", "ToastPosition", "Any corner, top or bottom center, or center."],
+    ["action, cancel", "{ label, onClick? }", "Buttons inside the toast."],
+    ["loading, variant, icon, progress", "boolean, \"soft\" | \"solid\", ReactNode, boolean", "Appearance."],
+    ["id, onDismiss, dismissible, content", "", "Replace by id, react to closing, custom body."],
+    ["toast.success / error / warning / info / loading", "(title, options?) => id", "Shortcuts."],
+    ["toast.update / dismiss / promise / confirm", "", "Change, close, follow a promise, ask."],
+    ["Toaster", "position, max, duration, closeButton", "Defaults. Render once."],
+  ]),
+  "hold-button": ai("hold-button", [
+    ["onConfirm", "() => void", "Runs after a full hold."],
+    ["holdMs", "number", "Hold time. Default 1200."],
+    ["tone", '"accent" | "danger"', "Color."],
+    ["confirmedLabel", "ReactNode", "Shown after confirming."],
+  ]),
+  "autonomy-dial": ai("autonomy-dial", [
+    ["levels", "{ id, label, description?, allows?, asks?, risk? }[]", "From least to most freedom."],
+    ["value, defaultValue, onValueChange", "string", "Controlled or uncontrolled."],
+    ["compact", "boolean", "Hides the permission list."],
+    ["Security", "", "This is a control only. Enforce permissions on your server."],
+  ]),
+  "change-review": ai("change-review", [
+    ["parts", "(string | { id, before, after, reason? })[]", "Text and proposed edits."],
+    ["onChange", "(text, decisions) => void", "Called after each decision."],
+    ["title", "string", "Heading."],
+  ]),
+  "checkpoint-rail": ai("checkpoint-rail", [
+    ["steps", "{ id, title, detail?, time?, permanent? }[]", "Oldest first."],
+    ["value, defaultValue, onValueChange", "string", "The current step."],
+    ["onRewind", "(target, undone) => boolean | void | Promise", "Do the undo here. Return false to cancel."],
+  ]),
+  "confidence-text": ai("confidence-text", [
+    ["parts", "(string | { text, confidence, note? })[]", "confidence is 0 to 1, supplied by you."],
+    ["threshold", "number", "Below this is marked. Default 0.7."],
+    ["onVerify", "(claim) => void", "Adds a Verify button."],
+    ["summary", "boolean", "Count and highlight toggle."],
+  ]),
+  freshness: ai("freshness", [
+    ["updatedAt", "Date | number", "When the data was fetched."],
+    ["maxAge", "number", "Seconds until stale."],
+    ["onRefresh", "() => void | Promise", "Adds a refresh button."],
+    ["label", "string", "Prefix text."],
+  ]),
   chat: ai("chat", [
     ["Chat label", "string", "Accessible name of the message log."],
     ["from", '"user" | "assistant" | "system"', "Who wrote the ChatMessage."],

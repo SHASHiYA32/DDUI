@@ -182,11 +182,6 @@ export const docs: Record<string, Doc> = {
   dialog: doc(DialogDemo, `<Dialog open={open} onOpenChange={setOpen} title="Delete this project?"
   footer={<Button variant="danger" onClick={remove}>Delete project</Button>} />`, [["open", "boolean", "Visibility"], ["onOpenChange", "(open) => void", "Close requests"], ["title / description", "string", "Heading and text"], ["footer", "ReactNode", "Actions"]]),
   tooltip: doc(() => (<div className="row"><Tooltip content="Copies a share link"><Button>Share</Button></Tooltip><Tooltip side="bottom" content="Shown below"><Button>Bottom</Button></Tooltip></div>), `<Tooltip content="Copies a share link"><Button>Share</Button></Tooltip>`, [["content", "string", "Hint text"], ["side", "top | bottom", "Placement"]]),
-  toast: doc(() => (<div className="row"><Button onClick={() => toast({ title: "Invite sent", description: "Kasun will get an email.", tone: "success" })}>Success</Button><Button onClick={() => toast({ title: "Storage almost full", tone: "warning" })}>Warning</Button><Button onClick={() => toast({ title: "Payment failed", description: "Check your card details.", tone: "danger" })}>Error</Button></div>), `// once, in your root layout
-<Toaster />
-
-// anywhere on the client
-toast({ title: "Invite sent", tone: "success" });`, [["title", "string", "Main line"], ["description", "string", "Detail"], ["tone", "info | success | warning | danger", "Color"], ["duration", "number", "Milliseconds"]]),
   progress: doc(ProgressDemo, `<Progress label="Upload" value={64} />
 <Progress label="Syncing" />
 <ProgressRing label="Storage used" value={64} />`, [["label", "string", "Name"], ["value", "number 0 to 100", "Omit on Progress for busy"], ["size", "number", "Ring diameter"]]),

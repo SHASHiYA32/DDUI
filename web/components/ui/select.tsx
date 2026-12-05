@@ -53,7 +53,7 @@ export function Select({ label, options, placeholder = "Choose one", value, defa
   };
 
   return (
-    <div ref={root} data-slot="dd-select" className={cn("relative grid w-full gap-2 text-left text-dd-text", className)}>
+    <div ref={root} data-slot="dd-select" className={cn("relative grid w-full grid-cols-[minmax(0,1fr)] gap-2 text-left text-dd-text", className)}>
       <span id={`${id}-l`} className="text-sm font-semibold">{label}</span>
       <button type="button" role="combobox" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-labelledby={`${id}-l`} aria-activedescendant={open ? `${id}-o${active}` : undefined}
         onClick={() => (open ? setOpen(false) : show())} onKeyDown={onKey} onBlur={() => setOpen(false)}

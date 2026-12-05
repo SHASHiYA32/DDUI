@@ -73,6 +73,42 @@
       "description": "Token usage and cost as a ring or bar."
     },
     {
+      "name": "autonomy-dial",
+      "title": "Autonomy Dial",
+      "group": "Next generation",
+      "description": "Choose how much an AI agent may do on its own, with the permissions spelled out."
+    },
+    {
+      "name": "change-review",
+      "title": "Change Review",
+      "group": "Next generation",
+      "description": "Accept or reject an AI's edits one by one inside the text."
+    },
+    {
+      "name": "checkpoint-rail",
+      "title": "Checkpoint Rail",
+      "group": "Next generation",
+      "description": "Agent history you can preview and rewind, with warnings for permanent steps."
+    },
+    {
+      "name": "confidence-text",
+      "title": "Confidence Text",
+      "group": "Next generation",
+      "description": "Flags the doubtful claims in an answer."
+    },
+    {
+      "name": "freshness",
+      "title": "Freshness",
+      "group": "Next generation",
+      "description": "A ring that drains as data goes stale."
+    },
+    {
+      "name": "hold-button",
+      "title": "Hold Button",
+      "group": "Next generation",
+      "description": "Press and hold to confirm risky actions."
+    },
+    {
       "name": "button",
       "title": "Button",
       "group": "Actions",
