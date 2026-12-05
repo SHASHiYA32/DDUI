@@ -311,6 +311,112 @@
       "registryDependencies": [
         "utils"
       ]
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "group": "Data",
+      "description": "Search, sort, select and page through rows.",
+      "files": [
+        "ui/data-table.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "pagination"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "group": "Forms",
+      "description": "A calendar popover with keyboard navigation and date limits.",
+      "files": [
+        "ui/date-picker.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "hooks"
+      ]
+    },
+    {
+      "name": "file-upload",
+      "title": "File Upload",
+      "group": "Forms",
+      "description": "Drag and drop files with type and size checks.",
+      "files": [
+        "ui/file-upload.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "group": "Navigation",
+      "description": "A location trail that collapses when long.",
+      "files": [
+        "ui/breadcrumb.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "group": "Navigation",
+      "description": "Page buttons with smart gaps.",
+      "files": [
+        "ui/pagination.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "group": "Navigation",
+      "description": "Progress through a multi-step flow.",
+      "files": [
+        "ui/stepper.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "command-palette",
+      "title": "Command Palette",
+      "group": "Overlays",
+      "description": "Searchable actions, opened with Ctrl or Command and K.",
+      "files": [
+        "ui/command-palette.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "group": "Overlays",
+      "description": "A panel that slides in from the side or bottom.",
+      "files": [
+        "ui/drawer.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # DD/UI
 
-Soft UI (neumorphic) React components in the shadcn style: one Tailwind file each, copied into your project. 21 components, light and dark modes, five color themes.
+Soft UI (neumorphic) React components in the shadcn style: one Tailwind file each, copied into your project. 29 components, light and dark modes, five color themes.
 
 Requires Tailwind CSS v4.
 

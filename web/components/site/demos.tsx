@@ -1,6 +1,14 @@
 "use client";
 import * as React from "react";
 import { Accordion } from "@/components/ui/accordion";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { CommandPalette } from "@/components/ui/command-palette";
+import { DataTable } from "@/components/ui/data-table";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Drawer } from "@/components/ui/drawer";
+import { FileUpload } from "@/components/ui/file-upload";
+import { Pagination } from "@/components/ui/pagination";
+import { Stepper } from "@/components/ui/stepper";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -77,6 +85,63 @@ function ProgressDemo() {
   </div>);
 }
 
+const orders = [
+  ["#1042", "Amaya Perera", "Paid", 240], ["#1043", "Kasun Silva", "Pending", 89], ["#1044", "Nimal Fernando", "Paid", 1120], ["#1045", "Dilini Jay", "Failed", 45],
+  ["#1046", "Ravi Kumar", "Paid", 310], ["#1047", "Sara Lee", "Pending", 760], ["#1048", "Tharindu Bandara", "Paid", 132], ["#1049", "Ishani Weera", "Paid", 505],
+].map(([id, customer, status, total]) => ({ id: id as string, customer: customer as string, status: status as string, total: total as number }));
+const tones = { Paid: "success", Pending: "warning", Failed: "danger" } as const;
+
+function TableDemo() {
+  return <DataTable caption="Orders" searchable selectable pageSize={4} rows={orders} rowKey={(o) => o.id} columns={[
+    { key: "id", header: "Order" }, { key: "customer", header: "Customer", sortable: true },
+    { key: "status", header: "Status", sortable: true, render: (o) => <Badge tone={tones[o.status as keyof typeof tones]}>{o.status}</Badge> },
+    { key: "total", header: "Total", sortable: true, align: "right", render: (o) => `$${o.total.toLocaleString("en-US")}` },
+  ]} />;
+}
+
+function PaginationDemo() {
+  const [page, setPage] = React.useState(5);
+  return <div className="stack center"><Pagination page={page} pageCount={12} onPageChange={setPage} /><span>Page {page} of 12</span></div>;
+}
+
+function DateDemo() {
+  return <DatePicker label="Delivery date" name="delivery" onValueChange={(d) => d && toast({ title: "Date picked", description: d.toDateString() })} />;
+}
+
+function PaletteDemo() {
+  const [open, setOpen] = React.useState(false);
+  const say = (title: string) => () => { toast({ title, tone: "success" }); };
+  return (<>
+    <Button onClick={() => setOpen(true)}>Open commands (Ctrl K)</Button>
+    <CommandPalette open={open} onOpenChange={setOpen} items={[
+      { id: "new", group: "Create", label: "New project", shortcut: "N", onSelect: say("New project") },
+      { id: "invite", group: "Create", label: "Invite teammate", keywords: "member user", onSelect: say("Invite teammate") },
+      { id: "orders", group: "Go to", label: "Orders", onSelect: say("Opening orders") },
+      { id: "settings", group: "Go to", label: "Settings", keywords: "preferences", onSelect: say("Opening settings") },
+    ]} />
+  </>);
+}
+
+function DrawerDemo() {
+  const [side, setSide] = React.useState<"right" | "left" | "bottom">("right");
+  const [open, setOpen] = React.useState(false);
+  return (<>
+    <div className="row">{(["left", "right", "bottom"] as const).map((s) => <Button key={s} onClick={() => { setSide(s); setOpen(true); }}>{s}</Button>)}</div>
+    <Drawer open={open} onOpenChange={setOpen} side={side} title="Edit customer" description="Changes apply right away."
+      footer={<><Button onClick={() => setOpen(false)}>Cancel</Button><Button variant="solid" onClick={() => { setOpen(false); toast({ title: "Customer saved", tone: "success" }); }}>Save</Button></>}>
+      <Input label="Name" defaultValue="Amaya Perera" />
+      <Switch label="Send updates by email" defaultChecked />
+    </Drawer>
+  </>);
+}
+
+function StepperDemo() {
+  const [step, setStep] = React.useState(1);
+  const steps = [{ title: "Account", description: "Your sign-in details" }, { title: "Company", description: "Name and address" }, { title: "Payment", description: "Card or bank" }];
+  return (<div className="stack"><Stepper steps={steps} current={step} onStepClick={setStep} />
+    <Button size="sm" variant="solid" onClick={() => setStep((s) => (s >= steps.length ? 0 : s + 1))}>{step >= steps.length ? "Start again" : "Continue"}</Button></div>);
+}
+
 type Row = [string, string, string];
 export interface Doc { demo: React.ComponentType; code: string; props: Row[] }
 const doc = (demo: React.ComponentType, code: string, props: Row[]): Doc => ({ demo, code, props });
@@ -128,4 +193,26 @@ toast({ title: "Invite sent", tone: "success" });`, [["title", "string", "Main l
   avatar: doc(() => (<div className="stack center"><Avatar name="Amaya Perera" size={64} status="online" /><AvatarGroup people={people} /></div>), `<Avatar name="Amaya Perera" status="online" />
 <AvatarGroup people={team} max={4} />`, [["name", "string", "Used for initials and label"], ["src", "string", "Photo"], ["status", "online | away | offline", "Dot"], ["max", "number", "Group limit"]]),
   "stat-card": doc(StatDemo, `<StatCard label="Monthly revenue" value={48250} change={12.4} trend={[12, 18, 15, 30, 39]} />`, [["value", "number", "Counts up to this"], ["format", "(value) => string", "Display"], ["change", "number", "Percent"], ["trend", "number[]", "Sparkline"]]),
+  "data-table": doc(TableDemo, `<DataTable caption="Orders" searchable selectable
+  rows={orders} rowKey={(o) => o.id}
+  columns={[
+    { key: "customer", header: "Customer", sortable: true },
+    { key: "total", header: "Total", sortable: true, align: "right" },
+  ]} />`, [["columns", "Column<T>[]", "key, header, sortable, align, render"], ["rows / rowKey", "T[] / (row) => string", "Data and unique id"], ["pageSize", "number", "Rows per page, default 5"], ["searchable / selectable", "boolean", "Search box and checkboxes"], ["onSelectionChange", "(keys) => void", "Selected rows"], ["loading", "boolean", "Shimmer rows"]]),
+  "date-picker": doc(DateDemo, `<DatePicker label="Delivery date" min={new Date()} onValueChange={setDate} />`, [["value / defaultValue", "Date | null", "Selection"], ["min / max", "Date", "Allowed range"], ["name", "string", "Submits YYYY-MM-DD"], ["locale", "string", "Date language"]]),
+  "file-upload": doc(() => <FileUpload label="Receipts" accept="image/*,.pdf" multiple maxSize={2 * 1024 * 1024} />, `<FileUpload label="Receipts" accept="image/*,.pdf" multiple
+  maxSize={2 * 1024 * 1024} onFilesChange={upload} />`, [["accept", "string", "Allowed types"], ["maxSize", "number", "Bytes per file"], ["multiple", "boolean", "Several files"], ["onFilesChange", "(files) => void", "Send them with your own request"]]),
+  breadcrumb: doc(() => <Breadcrumb items={[{ label: "Home", href: "#" }, { label: "Store", href: "#" }, { label: "Products", href: "#" }, { label: "Shoes", href: "#" }, { label: "Runner 2" }]} />, `<Breadcrumb linkAs={Link} items={[
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "Runner 2" },
+]} />`, [["items", "Crumb[]", "label and href"], ["maxItems", "number", "Collapse beyond this"], ["linkAs", "component", "Router link"]]),
+  pagination: doc(PaginationDemo, `<Pagination page={page} pageCount={12} onPageChange={setPage} />`, [["page / pageCount", "number", "Position"], ["onPageChange", "(page) => void", "Page chosen"]]),
+  stepper: doc(StepperDemo, `<Stepper steps={[{ title: "Account" }, { title: "Payment" }]} current={step} onStepClick={setStep} />`, [["steps", "Step[]", "title, description"], ["current", "number", "Active index"], ["onStepClick", "(index) => void", "Revisit finished steps"]]),
+  "command-palette": doc(PaletteDemo, `<CommandPalette open={open} onOpenChange={setOpen} items={[
+  { id: "new", group: "Create", label: "New project", onSelect: create },
+]} />`, [["open / onOpenChange", "boolean", "Visibility"], ["items", "CommandItem[]", "id, label, group, keywords, onSelect"], ["hotkey", "string | false", "Default k"]]),
+  drawer: doc(DrawerDemo, `<Drawer open={open} onOpenChange={setOpen} title="Edit customer" side="right">
+  <Input label="Name" />
+</Drawer>`, [["side", "right | left | bottom", "Edge"], ["title / description", "string", "Heading and text"], ["footer", "ReactNode", "Actions"]]),
 };

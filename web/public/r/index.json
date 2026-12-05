@@ -125,6 +125,54 @@
       "title": "Stat Card",
       "group": "Data",
       "description": "A metric that counts up, with change and trend line."
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "group": "Data",
+      "description": "Search, sort, select and page through rows."
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "group": "Forms",
+      "description": "A calendar popover with keyboard navigation and date limits."
+    },
+    {
+      "name": "file-upload",
+      "title": "File Upload",
+      "group": "Forms",
+      "description": "Drag and drop files with type and size checks."
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "group": "Navigation",
+      "description": "A location trail that collapses when long."
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "group": "Navigation",
+      "description": "Page buttons with smart gaps."
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "group": "Navigation",
+      "description": "Progress through a multi-step flow."
+    },
+    {
+      "name": "command-palette",
+      "title": "Command Palette",
+      "group": "Overlays",
+      "description": "Searchable actions, opened with Ctrl or Command and K."
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "group": "Overlays",
+      "description": "A panel that slides in from the side or bottom."
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "group": "Navigation",
+  "description": "A location trail that collapses when long.",
+  "files": [
+    {
+      "path": "breadcrumb.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface Crumb { label: string; href?: string }\nexport interface BreadcrumbProps {\n  items: Crumb[];\n  /** Longer trails collapse the middle behind a button. */\n  maxItems?: number;\n  /** Pass your router link, for example Next.js Link. */\n  linkAs?: React.ElementType;\n  className?: string;\n}\n\nexport function Breadcrumb({ items, maxItems = 4, linkAs: LinkTag = \"a\", className }: BreadcrumbProps) {\n  const [expanded, setExpanded] = React.useState(false);\n  const collapse = !expanded && items.length > maxItems && items.length > 3;\n  const shown: (Crumb | \"more\")[] = collapse ? [items[0], \"more\", ...items.slice(-2)] : items;\n  const link = \"rounded-lg px-2.5 py-1.5 transition duration-200 hover:text-dd-accent-ink hover:shadow-dd-raised-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dd-accent-ink\";\n  return (\n    <nav data-slot=\"dd-breadcrumb\" aria-label=\"Breadcrumb\" className={cn(\"text-dd-text\", className)}>\n      <ol className=\"inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl px-2 py-1.5 text-sm font-semibold shadow-dd-inset\">\n        {shown.map((item, i) => {\n          const last = i === shown.length - 1;\n          return (\n            <li key={item === \"more\" ? \"more\" : `${item.label}-${i}`} className=\"flex animate-dd-panel items-center gap-1\">\n              {item === \"more\" ? <button type=\"button\" aria-label=\"Show all levels\" onClick={() => setExpanded(true)} className={cn(link, \"cursor-pointer text-dd-muted\")}>…</button>\n                : last ? <span aria-current=\"page\" className=\"rounded-lg px-2.5 py-1.5 text-dd-accent-ink shadow-dd-raised-sm\">{item.label}</span>\n                : item.href ? <LinkTag href={item.href} className={cn(link, \"text-dd-muted\")}>{item.label}</LinkTag>\n                : <span className=\"px-2.5 py-1.5 text-dd-muted\">{item.label}</span>}\n              {!last && <span aria-hidden=\"true\" className=\"text-dd-muted\">/</span>}\n            </li>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

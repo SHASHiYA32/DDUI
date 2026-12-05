@@ -9,7 +9,7 @@ export function ComponentDoc({ name }: { name: string }) {
   const files = (sources as Record<string, Record<string, string>>)[name];
   return (<>
     <Tabs label="Example" items={[
-      { value: "preview", label: "Preview", content: <div className="stage"><div><Demo /></div></div> },
+      { value: "preview", label: "Preview", content: <div className={name === "data-table" ? "stage [&>div]:max-w-3xl" : "stage"}><div><Demo /></div></div> },
       { value: "code", label: "Code", content: <Code title="Usage">{code}</Code> },
     ]} />
     <h2>Install</h2>
