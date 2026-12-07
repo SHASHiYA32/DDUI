@@ -7,8 +7,12 @@ import { Toaster } from "@/components/ui/toast";
 import { ThemeBoot } from "@/components/site/theme-boot";
 
 export const metadata: Metadata = {
-  title: { default: "DD/UI: soft UI components for React", template: "%s | DD/UI" },
-  description: "Animated, neumorphic React components with light and dark themes. Copy the source into your project.",
+  title: {
+    default: "DD/UI: soft UI components for React",
+    template: "%s | DD/UI",
+  },
+  description:
+    "Animated, neumorphic React components with light and dark themes. Copy the source into your project.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

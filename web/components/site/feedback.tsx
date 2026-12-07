@@ -15,9 +15,21 @@ const FEEDBACK_EMAIL = CONTACT;
 const ENDPOINT = `https://formsubmit.co/ajax/${FEEDBACK_EMAIL}`;
 
 const kinds = [
-  { value: "Suggestion", label: "Suggestion", description: "Something that could be better." },
-  { value: "Bug report", label: "Bug report", description: "Something is broken or looks wrong." },
-  { value: "Component request", label: "Component request", description: "A component you wish existed." },
+  {
+    value: "Suggestion",
+    label: "Suggestion",
+    description: "Something that could be better.",
+  },
+  {
+    value: "Bug report",
+    label: "Bug report",
+    description: "Something is broken or looks wrong.",
+  },
+  {
+    value: "Component request",
+    label: "Component request",
+    description: "A component you wish existed.",
+  },
 ];
 
 export function FeedbackForm() {
@@ -30,22 +42,32 @@ export function FeedbackForm() {
   const [trap, setTrap] = React.useState("");
   const [browser, setBrowser] = React.useState(true);
   const [tried, setTried] = React.useState(false);
-  const [state, setState] = React.useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [state, setState] = React.useState<
+    "idle" | "sending" | "sent" | "failed"
+  >("idle");
   const [problem, setProblem] = React.useState("");
   const bug = kind === "Bug report";
 
   // Component pages link here with their name already chosen.
   React.useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    const found = index.components.find((c) => c.name === query.get("component"));
+    const found = index.components.find(
+      (c) => c.name === query.get("component"),
+    );
     if (found) setComponent(found.title);
   }, []);
 
   const badEmail = email !== "" && !/^\S+@\S+\.\S+$/.test(email);
   const errors = {
     title: tried && !title.trim() ? "Add a short title." : undefined,
-    details: tried && details.trim().length < 10 ? "Describe it in at least 10 characters." : undefined,
-    email: tried && badEmail ? "Enter a full email address, or leave it empty." : undefined,
+    details:
+      tried && details.trim().length < 10
+        ? "Describe it in at least 10 characters."
+        : undefined,
+    email:
+      tried && badEmail
+        ? "Enter a full email address, or leave it empty."
+        : undefined,
   };
   const valid = title.trim() && details.trim().length >= 10 && !badEmail;
 
@@ -57,11 +79,17 @@ export function FeedbackForm() {
     ...(bug && steps.trim() ? { steps: steps.trim() } : {}),
     ...(email ? { email } : {}),
     ...(bug && browser && typeof navigator !== "undefined"
-      ? { browser: navigator.userAgent, screen: `${window.innerWidth}x${window.innerHeight}` }
+      ? {
+          browser: navigator.userAgent,
+          screen: `${window.innerWidth}x${window.innerHeight}`,
+        }
       : {}),
   });
   const subject = () => `[DD/UI] ${kind}: ${title.trim() || component}`;
-  const body = () => Object.entries(report()).map(([k, v]) => `${k}: ${v}`).join("\n\n");
+  const body = () =>
+    Object.entries(report())
+      .map(([k, v]) => `${k}: ${v}`)
+      .join("\n\n");
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -72,12 +100,22 @@ export function FeedbackForm() {
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...report(), _subject: subject(), _template: "table", _captcha: "false" }),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...report(),
+          _subject: subject(),
+          _template: "table",
+          _captcha: "false",
+        }),
       });
       const answer = await response.json().catch(() => ({}));
       if (!response.ok || String(answer.success) !== "true") {
-        throw new Error(answer.message || "The form service did not accept the message.");
+        throw new Error(
+          answer.message || "The form service did not accept the message.",
+        );
       }
       setState("sent");
       toast.success("Thank you. Your message was sent.");
@@ -85,7 +123,7 @@ export function FeedbackForm() {
       setProblem(
         error instanceof Error && error.message !== "Failed to fetch"
           ? error.message
-          : "Could not reach the form service."
+          : "Could not reach the form service.",
       );
       setState("failed");
     }
@@ -116,7 +154,9 @@ export function FeedbackForm() {
           ✓
         </span>
         <h2 className="m-0 text-xl sm:text-2xl">Message sent</h2>
-        <p className="m-0 text-sm text-dd-muted sm:text-base">Thanks for helping make DD/UI better.</p>
+        <p className="m-0 text-sm text-dd-muted sm:text-base">
+          Thanks for helping make DD/UI better.
+        </p>
         <Button onClick={again} className="w-full sm:w-auto">
           Send another
         </Button>
@@ -145,7 +185,12 @@ export function FeedbackForm() {
           label="About"
           value={component}
           onValueChange={setComponent}
-          options={["General", "Website or docs", "CLI", ...index.components.map((c) => c.title)].map((v) => ({
+          options={[
+            "General",
+            "Website or docs",
+            "CLI",
+            ...index.components.map((c) => c.title),
+          ].map((v) => ({
             value: v,
             label: v,
           }))}
@@ -214,13 +259,22 @@ export function FeedbackForm() {
       />
 
       {state === "failed" && (
-        <p role="alert" className="m-0 rounded-2xl p-4 text-sm text-dd-danger shadow-dd-inset">
-          {problem} Your text is still here. Try again, or send it from your email app.
+        <p
+          role="alert"
+          className="m-0 rounded-2xl p-4 text-sm text-dd-danger shadow-dd-inset"
+        >
+          {problem} Your text is still here. Try again, or send it from your
+          email app.
         </p>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <Button type="submit" variant="solid" loading={state === "sending"} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          variant="solid"
+          loading={state === "sending"}
+          className="w-full sm:w-auto"
+        >
           Send {kind.toLowerCase()}
         </Button>
         <Button
@@ -236,8 +290,9 @@ export function FeedbackForm() {
       </div>
 
       <p className="m-0 break-words text-xs leading-relaxed text-dd-muted">
-        The send button passes your message to <span className="break-all">{FEEDBACK_EMAIL}</span> through FormSubmit, a
-        third party form service. Do not include passwords or keys.
+        The send button passes your message to{" "}
+        <span className="break-all">{FEEDBACK_EMAIL}</span> through FormSubmit,
+        a third party form service. Do not include passwords or keys.
       </p>
     </form>
   );

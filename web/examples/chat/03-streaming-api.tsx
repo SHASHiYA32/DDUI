@@ -10,19 +10,27 @@ type Message = { role: "user" | "assistant"; content: string };
 
 // Stands in for: fetch("/api/chat", { method: "POST", body: JSON.stringify({ messages }), signal })
 async function demoReply(messages: Message[], signal: AbortSignal) {
-  const words = `Here is a streamed answer to "${messages[messages.length - 1].content}". Each word arrives as its own chunk, just like tokens from a model.`.split(" ");
+  const words =
+    `Here is a streamed answer to "${messages[messages.length - 1].content}". Each word arrives as its own chunk, just like tokens from a model.`.split(
+      " ",
+    );
   let timer = 0;
-  return new Response(new ReadableStream({
-    start(controller) {
-      timer = window.setInterval(() => {
-        const word = words.shift();
-        if (word && !signal.aborted) return controller.enqueue(new TextEncoder().encode(word + " "));
+  return new Response(
+    new ReadableStream({
+      start(controller) {
+        timer = window.setInterval(() => {
+          const word = words.shift();
+          if (word && !signal.aborted)
+            return controller.enqueue(new TextEncoder().encode(word + " "));
+          window.clearInterval(timer);
+          controller.close();
+        }, 90);
+      },
+      cancel() {
         window.clearInterval(timer);
-        controller.close();
-      }, 90);
-    },
-    cancel() { window.clearInterval(timer); },
-  }));
+      },
+    }),
+  );
 }
 
 export default function Example() {
@@ -50,7 +58,14 @@ export default function Example() {
       }
       if (abort.signal.aborted) await reader.cancel();
     } catch {
-      if (!abort.signal.aborted) setMessages([...history, { role: "assistant", content: "Something went wrong. Please try again." }]);
+      if (!abort.signal.aborted)
+        setMessages([
+          ...history,
+          {
+            role: "assistant",
+            content: "Something went wrong. Please try again.",
+          },
+        ]);
     } finally {
       setLoading(false);
     }
@@ -59,14 +74,27 @@ export default function Example() {
   return (
     <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4">
       <Chat className="h-80">
-        {messages.length === 0 && <ChatMessage from="system">Send a message to start.</ChatMessage>}
+        {messages.length === 0 && (
+          <ChatMessage from="system">Send a message to start.</ChatMessage>
+        )}
         {messages.map((m, i) => (
           <ChatMessage key={i} from={m.role}>
-            {m.role === "assistant" ? <StreamingText text={m.content} streaming={loading && i === messages.length - 1} /> : m.content}
+            {m.role === "assistant" ? (
+              <StreamingText
+                text={m.content}
+                streaming={loading && i === messages.length - 1}
+              />
+            ) : (
+              m.content
+            )}
           </ChatMessage>
         ))}
       </Chat>
-      <PromptInput onSubmit={send} loading={loading} onStop={() => controller.current?.abort()} />
+      <PromptInput
+        onSubmit={send}
+        loading={loading}
+        onStop={() => controller.current?.abort()}
+      />
     </div>
   );
 }

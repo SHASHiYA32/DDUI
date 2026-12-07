@@ -29,7 +29,7 @@ Options
   -v, --version             print the version
 `;
 
-class UserError extends Error {}
+class UserError extends Error { }
 const exists = (p) => access(p).then(() => true, () => false);
 const read = (p) => readFile(p, "utf8").catch(() => null);
 const posix = (p) => p.split(sep).join("/");
@@ -152,8 +152,8 @@ async function install(cwd, wanted) {
     throw new UserError("The registry listed an invalid dependency name.");
   const [pm, verb] = (await exists(join(cwd, "pnpm-lock.yaml"))) ? ["pnpm", "add"]
     : (await exists(join(cwd, "yarn.lock"))) ? ["yarn", "add"]
-    : (await exists(join(cwd, "bun.lock"))) || (await exists(join(cwd, "bun.lockb"))) ? ["bun", "add"]
-    : ["npm", "install"];
+      : (await exists(join(cwd, "bun.lock"))) || (await exists(join(cwd, "bun.lockb"))) ? ["bun", "add"]
+        : ["npm", "install"];
   console.log(`Installing ${list.join(", ")}`);
   const run = spawnSync(pm, [verb, ...list], { cwd, stdio: "inherit", shell: process.platform === "win32" });
   if (run.status !== 0) throw new UserError(`Install failed. Run: ${pm} ${verb} ${list.join(" ")}`);

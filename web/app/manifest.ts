@@ -11,6 +11,13 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#e8ecf6",
     theme_color: "#5b4ee8",
-    icons: [{ src: "/brand/ddui-mark-1024.png", sizes: "1024x1024", type: "image/png", purpose: "any" }],
+    icons: [
+      {
+        src: "/brand/ddui-mark-1024.png",
+        sizes: "1024x1024",
+        type: "image/png",
+        purpose: "any",
+      },
+    ],
   };
 }

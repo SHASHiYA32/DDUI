@@ -7,7 +7,11 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" = "monthly") => ({ url: absolute(path), lastModified: now, changeFrequency, priority });
+  const page = (
+    path: string,
+    priority: number,
+    changeFrequency: "weekly" | "monthly" = "monthly",
+  ) => ({ url: absolute(path), lastModified: now, changeFrequency, priority });
   return [
     page("/", 1, "weekly"),
     page("/templates", 0.9, "weekly"),

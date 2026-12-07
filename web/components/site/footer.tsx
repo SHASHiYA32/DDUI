@@ -19,13 +19,10 @@ const footerLinks = {
 export default function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden border-t border-[var(--dd-lo)] bg-[var(--dd-bg)] text-[var(--dd-text)]">
-      {/* Decorative background */}
       <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[var(--dd-accent)] opacity-[0.06] blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-16 lg:px-8">
-        {/* Main footer */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand */}
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3">
               <LogoMark size={32} />
@@ -57,7 +54,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
           {Object.entries(footerLinks).map(([heading, links]) => (
             <div key={heading} className="lg:col-span-2">
               <h3 className="mb-6 text-sm font-bold tracking-wide">
@@ -79,7 +75,6 @@ export default function Footer() {
             </div>
           ))}
 
-          {/* Community */}
           <div className="lg:col-span-3">
             <h3 className="mb-6 text-sm font-bold tracking-wide">
               Stay connected
@@ -117,7 +112,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom section */}
         <div className="mt-16 flex flex-col gap-5 border-t border-[var(--dd-lo)] pt-7 md:flex-row md:items-center md:justify-between">
           <p className="text-xs opacity-50">
             © {new Date().getFullYear()} DD/UI. All rights reserved.
