@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "./logo";
 
 const footerLinks = {
   Explore: [
@@ -27,9 +28,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--dd-bg)] text-xl font-black text-[var(--dd-accent-ink)] shadow-[5px_5px_12px_var(--dd-lo),-5px_-5px_12px_var(--dd-hi)]">
-                D
-              </div>
+              <LogoMark size={32} />
               <span className="text-2xl font-black tracking-tight">
                 DD<span className="text-[var(--dd-accent-ink)]">/</span>UI
               </span>
