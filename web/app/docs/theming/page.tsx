@@ -1,6 +1,7 @@
 import { Code } from "@/components/site/code";
 import { Accents, ModeToggle } from "@/components/site/theme";
-export const metadata = { title: "Theming" };
+import { pageMeta } from "@/lib/seo";
+export const metadata = pageMeta({ title: "Theming", description: "Switch between light and dark mode and five accent colors with one attribute. Customize the DD/UI design tokens.", path: "/docs/theming" });
 export default function Page() {
   return (<>
     <h1>Theming</h1>

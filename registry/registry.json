@@ -466,6 +466,19 @@
       ]
     },
     {
+      "name": "button-group",
+      "title": "Button Group",
+      "group": "Actions",
+      "description": "Joins buttons into one connected control, horizontal or vertical.",
+      "files": [
+        "ui/button-group.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "input",
       "title": "Input",
       "group": "Forms",
@@ -612,6 +625,48 @@
       "dependencies": [],
       "registryDependencies": [
         "utils"
+      ]
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "group": "Layout",
+      "description": "A flexible row with media, title, description and actions.",
+      "files": [
+        "ui/item.tsx"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "image-card",
+      "title": "Image Card",
+      "group": "Layout",
+      "description": "A picture card with six hover animations: zoom, reveal, blur, shine, lift and tilt.",
+      "files": [
+        "ui/image-card.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "group": "Layout",
+      "description": "A slider with slide, fade, zoom, flip, coverflow and stack animations, autoplay and swipe.",
+      "files": [
+        "ui/carousel.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "hooks"
       ]
     },
     {
@@ -798,6 +853,20 @@
       "dependencies": [],
       "registryDependencies": [
         "utils"
+      ]
+    },
+    {
+      "name": "navbar",
+      "title": "Navbar",
+      "group": "Navigation",
+      "description": "An animated top bar with a sliding highlight, dropdown menus and a mobile menu.",
+      "files": [
+        "ui/navbar.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "hooks"
       ]
     },
     {

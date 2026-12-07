@@ -2,8 +2,9 @@ import Link from "next/link";
 import templates from "@/lib/generated/templates.json";
 import { Command } from "@/components/site/code";
 import { TemplateFrame } from "@/components/site/template-frame";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = { title: "Templates", description: "Full page templates built with DD/UI. Preview them, then copy the code into your project." };
+export const metadata = pageMeta({ title: "React page templates", description: "Free React and Tailwind page templates: SaaS landing, AI landing, pricing, sign in, dashboard and AI chat. Preview each one, then add it with one command.", path: "/templates" });
 
 export default function Page() {
   return (

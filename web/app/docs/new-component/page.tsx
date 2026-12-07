@@ -1,5 +1,6 @@
 import { Code } from "@/components/site/code";
-export const metadata = { title: "Add a component" };
+import { pageMeta } from "@/lib/seo";
+export const metadata = pageMeta({ title: "Add a component", description: "How to add your own component to the DD/UI registry.", path: "/docs/new-component" });
 export default function Page() {
   return (<>
     <h1>Add a component</h1>

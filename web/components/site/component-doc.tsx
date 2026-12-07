@@ -6,12 +6,12 @@ import { docs, type Example } from "./demos";
 import { Code, Command } from "./code";
 import sources from "@/lib/generated/sources.json";
 
-const wide = ["data-table", "chat", "prompt-input", "code-block", "change-review", "marquee", "border-beam", "aurora", "grid-pattern", "meteors", "ripple", "orbit"];
+const wide = ["data-table", "chat", "prompt-input", "code-block", "change-review", "marquee", "border-beam", "aurora", "grid-pattern", "meteors", "ripple", "orbit", "carousel", "navbar", "image-card", "item"];
 
 function Preview({ name, demo: Demo, code }: { name: string; demo: React.ComponentType; code: string }) {
   return (
     <Tabs label="Example" items={[
-      { value: "preview", label: "Preview", content: <div className={wide.includes(name) ? "stage [&>div]:max-w-2xl" : "stage"}><div><Demo /></div></div> },
+      { value: "preview", label: "Preview", content: <div className={wide.includes(name) ? (name === "navbar" ? "stage [&>div]:max-w-4xl" : "stage [&>div]:max-w-2xl") : "stage"}><div><Demo /></div></div> },
       { value: "code", label: "Code", content: <Code title="Usage">{code}</Code> },
     ]} />
   );

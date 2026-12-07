@@ -1,5 +1,6 @@
 import { Command, Code } from "@/components/site/code";
-export const metadata = { title: "Installation" };
+import { pageMeta } from "@/lib/seo";
+export const metadata = pageMeta({ title: "Installation", description: "Install DD/UI in a Next.js, Vite or Remix project with Tailwind CSS v4 in a few minutes.", path: "/docs/installation" });
 export default function Page() {
   return (<>
     <h1>Installation</h1>

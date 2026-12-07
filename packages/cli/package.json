@@ -1,6 +1,6 @@
 {
   "name": "ddui-cli",
-  "version": "0.5.1",
+  "version": "0.5.5",
   "description": "DD/UI: copy animated soft UI React components into your project.",
   "type": "module",
   "bin": { "ddui": "bin/ddui.mjs" },

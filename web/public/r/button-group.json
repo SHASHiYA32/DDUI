@@ -1,0 +1,17 @@
+{
+  "name": "button-group",
+  "title": "Button Group",
+  "group": "Actions",
+  "description": "Joins buttons into one connected control, horizontal or vertical.",
+  "files": [
+    {
+      "path": "button-group.tsx",
+      "type": "ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n}\n\n/** Joins buttons (and text or separators) into one connected control. Give it an aria-label. */\nexport function ButtonGroup({ orientation = \"horizontal\", className, ...props }: ButtonGroupProps) {\n  const row = orientation === \"horizontal\";\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"dd-button-group\"\n      data-orientation={orientation}\n      className={cn(\n        \"inline-flex w-fit max-w-full items-stretch rounded-[14px] bg-dd-bg shadow-dd-raised-sm\",\n        row ? \"flex-row\" : \"flex-col\",\n        \"[&>*]:rounded-none! [&>*]:shadow-none! [&>*]:translate-y-0! [&>*]:active:scale-100!\",\n        row\n          ? \"[&>*:first-child]:rounded-s-[14px]! [&>*:last-child]:rounded-e-[14px]! [&>*+*]:border-s! [&>*+*]:border-dd-line!\"\n          : \"[&>*:first-child]:rounded-t-[14px]! [&>*:last-child]:rounded-b-[14px]! [&>*+*]:border-t! [&>*+*]:border-dd-line!\",\n        \"[&>*:focus-visible]:relative [&>*:focus-visible]:z-10\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\n/** Static text that sits inside a group, such as a prefix or a count. */\nexport function ButtonGroupText({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {\n  return <span className={cn(\"inline-flex h-11 items-center px-4 text-sm font-semibold text-dd-muted\", className)} {...props} />;\n}\n\n/** A thicker divider between two parts of a group. */\nexport function ButtonGroupSeparator({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {\n  return <span role=\"separator\" aria-hidden=\"true\" className={cn(\"w-px self-stretch bg-dd-line\", className)} {...props} />;\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

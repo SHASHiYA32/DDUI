@@ -1,7 +1,8 @@
 import { FeedbackForm } from "@/components/site/feedback";
 import { Email } from "@/components/site/email";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = { title: "Feedback and bug reports" };
+export const metadata = pageMeta({ title: "Feedback and bug reports", description: "Send a suggestion or report a bug for DD/UI.", path: "/docs/feedback" });
 
 export default function Page() {
   return (<>

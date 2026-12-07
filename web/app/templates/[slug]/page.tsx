@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import templates from "@/lib/generated/templates.json";
 import { TemplateView } from "@/components/site/template-view";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => templates.map((t) => ({ slug: t.name }));
@@ -8,7 +10,7 @@ export const generateStaticParams = () => templates.map((t) => ({ slug: t.name }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const t = templates.find((x) => x.name === slug);
-  return { title: `${t?.title ?? "Template"} template`, description: t?.description };
+  return pageMeta({ title: `${t?.title ?? "Template"}: React template`, description: `${t?.description ?? ""} Free React and Tailwind CSS template with live preview and copy-paste code.`, path: `/templates/${t?.name ?? ""}` });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -17,6 +19,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!t) notFound();
   return (
     <main className="tpl-page">
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Templates", path: "/templates" }, { name: t.title, path: `/templates/${t.name}` }])} />
       <p className="eyebrow"><a href="/templates/">Templates</a></p>
       <h1>{t.title}</h1>
       <p className="lead">{t.description}</p>

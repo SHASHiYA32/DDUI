@@ -1,5 +1,6 @@
 import { Code } from "@/components/site/code";
-export const metadata = { title: "CLI" };
+import { pageMeta } from "@/lib/seo";
+export const metadata = pageMeta({ title: "CLI", description: "Use npx ddui-cli to set up the theme and add components or page templates to your React project.", path: "/docs/cli" });
 export default function Page() {
   return (<>
     <h1>CLI</h1>

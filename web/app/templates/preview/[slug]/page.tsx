@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import templates from "@/lib/generated/templates.json";
+import { pageMeta } from "@/lib/seo";
 import { templateComponents } from "@/lib/generated/template-map";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => templates.map((t) => ({ slug: t.name }));
-export const metadata = { title: "Template preview", robots: { index: false, follow: false } };
+export const metadata = pageMeta({ title: "Template preview", path: "/templates", noindex: true });
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

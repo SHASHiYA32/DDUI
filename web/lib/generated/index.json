@@ -199,6 +199,12 @@
       "description": "An action menu with staggered entry and arrow key navigation."
     },
     {
+      "name": "button-group",
+      "title": "Button Group",
+      "group": "Actions",
+      "description": "Joins buttons into one connected control, horizontal or vertical."
+    },
+    {
       "name": "input",
       "title": "Input",
       "group": "Forms",
@@ -263,6 +269,24 @@
       "title": "Accordion",
       "group": "Layout",
       "description": "Sections that open with a smooth height change."
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "group": "Layout",
+      "description": "A flexible row with media, title, description and actions."
+    },
+    {
+      "name": "image-card",
+      "title": "Image Card",
+      "group": "Layout",
+      "description": "A picture card with six hover animations: zoom, reveal, blur, shine, lift and tilt."
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "group": "Layout",
+      "description": "A slider with slide, fade, zoom, flip, coverflow and stack animations, autoplay and swipe."
     },
     {
       "name": "dialog",
@@ -347,6 +371,12 @@
       "title": "Stepper",
       "group": "Navigation",
       "description": "Progress through a multi-step flow."
+    },
+    {
+      "name": "navbar",
+      "title": "Navbar",
+      "group": "Navigation",
+      "description": "An animated top bar with a sliding highlight, dropdown menus and a mobile menu."
     },
     {
       "name": "command-palette",

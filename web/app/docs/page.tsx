@@ -1,5 +1,6 @@
 import Link from "next/link";
-export const metadata = { title: "Introduction" };
+import { pageMeta } from "@/lib/seo";
+export const metadata = pageMeta({ title: "Introduction", description: "What DD/UI is and how it works: copy the source of soft React components into your project and own every file.", path: "/docs" });
 export default function Page() {
   return (<>
     <h1>Introduction</h1>
