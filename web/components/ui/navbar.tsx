@@ -49,7 +49,8 @@ export function Navbar({ brand, items, actions, activeHref, floating, sticky = t
 
   const measure = React.useCallback((i: number) => {
     const el = links.current[i];
-    return el ? { x: el.offsetLeft, w: el.offsetWidth } : null;
+    const nav = bar.current;
+    return el && nav ? { x: el.getBoundingClientRect().left - nav.getBoundingClientRect().left, w: el.offsetWidth } : null;
   }, []);
   const settle = React.useCallback(() => setPill(activeIndex >= 0 ? measure(activeIndex) : null), [activeIndex, measure]);
 
@@ -59,6 +60,12 @@ export function Navbar({ brand, items, actions, activeHref, floating, sticky = t
     document.fonts?.ready.then(settle);
     return () => window.removeEventListener("resize", settle);
   }, [settle]);
+
+  React.useEffect(() => {
+    // The highlight follows an open menu, and returns to the current page when it closes.
+    if (menu !== null) setPill(measure(menu));
+    else settle();
+  }, [menu, measure, settle]);
 
   React.useEffect(() => {
     let last = window.scrollY;

@@ -40,11 +40,11 @@ export function ChangeReview({ parts, onChange, title = "Suggested edits", class
       </div>
       <p className="m-0 whitespace-pre-wrap break-words rounded-2xl p-4 text-sm leading-loose shadow-dd-inset">
         {parts.map((p, i) => {
-          if (typeof p === "string") return <React.Fragment key={i}>{p}</React.Fragment>;
+          if (typeof p === "string") return <React.Fragment key={`s${i}`}>{p}</React.Fragment>;
           const d = decisions[p.id];
-          if (d) return <span key={p.id} className={cn("rounded px-0.5", d === "accepted" && "bg-dd-accent/15")}>{d === "accepted" ? p.after : p.before}</span>;
+          if (d) return <span key={`c${p.id}`} className={cn("rounded px-0.5", d === "accepted" && "bg-dd-accent/15")}>{d === "accepted" ? p.after : p.before}</span>;
           return (
-            <button type="button" key={p.id} onClick={() => setActive(p.id)} aria-pressed={selected?.id === p.id}
+            <button type="button" key={`c${p.id}`} onClick={() => setActive(p.id)} aria-pressed={selected?.id === p.id}
               className="inline cursor-pointer rounded-md px-1 text-left align-baseline aria-pressed:shadow-dd-raised-sm focus-visible:outline-2 focus-visible:outline-dd-accent-ink">
               <span className="sr-only">Edit: replace </span>{p.before ? <del className="text-dd-danger">{p.before}</del> : <span className="sr-only">nothing</span>}<span className="sr-only"> with</span> {p.after ? <ins className="font-semibold text-dd-success no-underline">{p.after}</ins> : <span className="sr-only">nothing</span>}
             </button>
