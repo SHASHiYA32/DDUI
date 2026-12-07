@@ -1,0 +1,17 @@
+{
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "group": "Effects",
+  "description": "Counts up when scrolled into view.",
+  "files": [
+    {
+      "path": "number-ticker.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface NumberTickerProps {\n  value: number;\n  /** Starting number. */\n  from?: number;\n  decimals?: number;\n  /** Milliseconds. */\n  duration?: number;\n  prefix?: string;\n  suffix?: string;\n  className?: string;\n}\n\n/** Counts up the first time it scrolls into view. */\nexport function NumberTicker({ value, from = 0, decimals = 0, duration = 1600, prefix = \"\", suffix = \"\", className }: NumberTickerProps) {\n  const ref = React.useRef<HTMLSpanElement>(null);\n  const [shown, setShown] = React.useState(from);\n  const format = (n: number) => `${prefix}${n.toLocaleString(\"en-US\", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;\n\n  React.useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return setShown(value);\n    let frame = 0;\n    const run = () => {\n      const start = performance.now();\n      const step = (now: number) => {\n        const t = Math.min(1, (now - start) / duration);\n        setShown(from + (value - from) * (1 - Math.pow(1 - t, 4)));\n        if (t < 1) frame = requestAnimationFrame(step);\n      };\n      frame = requestAnimationFrame(step);\n    };\n    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.4 });\n    io.observe(el);\n    return () => { io.disconnect(); cancelAnimationFrame(frame); };\n  }, [value, from, duration]);\n\n  return (\n    <span ref={ref} data-slot=\"dd-number-ticker\" className={cn(\"tabular-nums\", className)}>\n      <span aria-hidden=\"true\">{format(shown)}</span><span className=\"sr-only\">{format(value)}</span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

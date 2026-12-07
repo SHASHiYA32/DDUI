@@ -1,0 +1,17 @@
+{
+  "name": "spotlight-card",
+  "title": "Spotlight Card",
+  "group": "Effects",
+  "description": "A card lit by a soft light that follows the pointer.",
+  "files": [
+    {
+      "path": "spotlight-card.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> { size?: number }\n\n/** A card with a soft light that follows the pointer. */\nexport function SpotlightCard({ size = 340, className, children, ...props }: SpotlightCardProps) {\n  const ref = React.useRef<HTMLDivElement>(null);\n  return (\n    <div ref={ref} data-slot=\"dd-spotlight-card\" {...props}\n      onPointerMove={(e) => {\n        const box = e.currentTarget.getBoundingClientRect();\n        ref.current?.style.setProperty(\"--dd-x\", `${e.clientX - box.left}px`);\n        ref.current?.style.setProperty(\"--dd-y\", `${e.clientY - box.top}px`);\n        props.onPointerMove?.(e);\n      }}\n      className={cn(\"group relative overflow-hidden rounded-3xl bg-dd-bg text-dd-text shadow-dd-raised\", className)}>\n      <div aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100\"\n        style={{ background: `radial-gradient(${size}px circle at var(--dd-x, 50%) var(--dd-y, 50%), color-mix(in srgb, var(--dd-accent) 24%, transparent), transparent 70%)` }} />\n      <div className=\"relative\">{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

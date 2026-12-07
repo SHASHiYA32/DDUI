@@ -1,6 +1,6 @@
 # DD/UI
 
-Soft UI (neumorphic) React components in the shadcn style: one Tailwind file each, copied into your project. 41 components, light and dark modes, five color themes.
+Soft UI (neumorphic) React components in the shadcn style: one Tailwind file each, copied into your project. 60 components, 6 page templates, 13 decorative effects, light and dark modes, five color themes.
 
 Requires Tailwind CSS v4.
 
@@ -35,4 +35,5 @@ npm publish -w ddui-cli             # or: npm stage publish, then approve it
 | `registry/lib/` | Shared helpers |
 | `packages/cli/` | The `ddui-cli` npm package |
 | `web/` | Website and docs |
+| `web/public/brand/` | Logo files (SVG and PNG) |
 | `web/examples/<component>/` | Live examples. Each file is both the preview and the sample code. Start it with `// title:` and `// description:` lines. |

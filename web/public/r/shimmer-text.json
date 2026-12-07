@@ -1,0 +1,17 @@
+{
+  "name": "shimmer-text",
+  "title": "Shimmer Text",
+  "group": "Effects",
+  "description": "Text with a sweeping highlight or flowing gradient.",
+  "files": [
+    {
+      "path": "shimmer-text.tsx",
+      "type": "ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst css = `@keyframes dd-fx-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}\n@keyframes dd-fx-flow{to{background-position:200% 0}}\n@media (prefers-reduced-motion:reduce){.dd-fx-text{animation:none!important}}`;\n\nexport interface ShimmerTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** shimmer sweeps a highlight across muted text. gradient flows the accent colors. */\n  variant?: \"shimmer\" | \"gradient\";\n  duration?: number;\n}\n\nexport function ShimmerText({ variant = \"shimmer\", duration = 2.6, className, style, children, ...props }: ShimmerTextProps) {\n  const shimmer = variant === \"shimmer\";\n  return (\n    <span data-slot=\"dd-shimmer-text\" {...props} className={cn(\"dd-fx-text inline-block bg-clip-text text-transparent [-webkit-background-clip:text]\", className)}\n      style={{\n        backgroundImage: shimmer ? \"linear-gradient(110deg, var(--dd-muted) 38%, var(--dd-text) 50%, var(--dd-muted) 62%)\" : \"linear-gradient(90deg, var(--dd-accent-ink), var(--dd-accent-2), var(--dd-accent-ink))\",\n        backgroundSize: shimmer ? \"250% 100%\" : \"200% 100%\",\n        animation: shimmer ? `dd-fx-shimmer ${duration}s linear infinite` : `dd-fx-flow ${duration * 2}s linear infinite`, ...style,\n      }}>\n      <style>{css}</style>{children}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

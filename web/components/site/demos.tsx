@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
 import { aiDocs } from "./ai-demos";
+import { extraDocs } from "./extra-demos";
 import { Accordion } from "@/components/ui/accordion";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { CommandPalette } from "@/components/ui/command-palette";
@@ -150,6 +151,7 @@ const doc = (demo: React.ComponentType, code: string, props: Row[]): Doc => ({ d
 
 export const docs: Record<string, Doc> = {
   ...aiDocs,
+  ...extraDocs,
   button: doc(() => (<div className="row"><SaveButton /><Button>Soft</Button><Button variant="ghost">Ghost</Button><Button variant="danger">Remove</Button><Button disabled>Disabled</Button></div>),
 `<Button variant="solid">Save changes</Button>
 <Button loading={saving} success={saved}>Save</Button>`,

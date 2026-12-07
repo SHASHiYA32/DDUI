@@ -1,0 +1,17 @@
+{
+  "name": "tilt-card",
+  "title": "Tilt Card",
+  "group": "Effects",
+  "description": "A card that leans toward the pointer in 3D.",
+  "files": [
+    {
+      "path": "tilt-card.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Maximum tilt in degrees. */\n  max?: number;\n  /** A moving shine across the surface. */\n  glare?: boolean;\n}\n\n/** A card that leans toward the pointer in 3D. */\nexport function TiltCard({ max = 10, glare = true, className, children, ...props }: TiltCardProps) {\n  const ref = React.useRef<HTMLDivElement>(null);\n  const still = () => typeof window !== \"undefined\" && window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n  const move = (e: React.PointerEvent<HTMLDivElement>) => {\n    if (still() || e.pointerType === \"touch\") return;\n    const el = ref.current!, b = el.getBoundingClientRect();\n    const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;\n    el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * max * 2}deg) rotateY(${(x - 0.5) * max * 2}deg) scale(1.02)`;\n    el.style.setProperty(\"--dd-gx\", `${x * 100}%`);\n    el.style.setProperty(\"--dd-gy\", `${y * 100}%`);\n  };\n  const leave = () => { if (ref.current) ref.current.style.transform = \"\"; };\n  return (\n    <div ref={ref} data-slot=\"dd-tilt-card\" {...props} onPointerMove={move} onPointerLeave={leave}\n      className={cn(\"group relative overflow-hidden rounded-3xl bg-dd-bg text-dd-text shadow-dd-raised transition-transform duration-200 ease-out will-change-transform\", className)}>\n      {children}\n      {glare && <div aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100\" style={{ background: \"radial-gradient(260px circle at var(--dd-gx, 50%) var(--dd-gy, 50%), color-mix(in srgb, var(--dd-text) 14%, transparent), transparent 70%)\" }} />}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

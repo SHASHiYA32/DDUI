@@ -109,6 +109,84 @@
       "description": "Press and hold to confirm risky actions."
     },
     {
+      "name": "marquee",
+      "title": "Marquee",
+      "group": "Effects",
+      "description": "Endless seamless scroll for logos, reviews and cards."
+    },
+    {
+      "name": "border-beam",
+      "title": "Border Beam",
+      "group": "Effects",
+      "description": "A light that travels around a border."
+    },
+    {
+      "name": "aurora",
+      "title": "Aurora",
+      "group": "Effects",
+      "description": "Slow blurred color that follows your accent."
+    },
+    {
+      "name": "grid-pattern",
+      "title": "Grid Pattern",
+      "group": "Effects",
+      "description": "A fine grid with squares that glow on and off."
+    },
+    {
+      "name": "meteors",
+      "title": "Meteors",
+      "group": "Effects",
+      "description": "Shooting stars across a background."
+    },
+    {
+      "name": "ripple",
+      "title": "Ripple",
+      "group": "Effects",
+      "description": "Rings that breathe outward from the center."
+    },
+    {
+      "name": "spotlight-card",
+      "title": "Spotlight Card",
+      "group": "Effects",
+      "description": "A card lit by a soft light that follows the pointer."
+    },
+    {
+      "name": "tilt-card",
+      "title": "Tilt Card",
+      "group": "Effects",
+      "description": "A card that leans toward the pointer in 3D."
+    },
+    {
+      "name": "shimmer-text",
+      "title": "Shimmer Text",
+      "group": "Effects",
+      "description": "Text with a sweeping highlight or flowing gradient."
+    },
+    {
+      "name": "word-rotate",
+      "title": "Word Rotate",
+      "group": "Effects",
+      "description": "Swap through words in place without moving the layout."
+    },
+    {
+      "name": "orbit",
+      "title": "Orbit",
+      "group": "Effects",
+      "description": "Items that circle a center and stay upright."
+    },
+    {
+      "name": "number-ticker",
+      "title": "Number Ticker",
+      "group": "Effects",
+      "description": "Counts up when scrolled into view."
+    },
+    {
+      "name": "blur-fade",
+      "title": "Blur Fade",
+      "group": "Effects",
+      "description": "Fade, unblur and slide in on scroll."
+    },
+    {
       "name": "button",
       "title": "Button",
       "group": "Actions",
@@ -281,6 +359,61 @@
       "title": "Drawer",
       "group": "Overlays",
       "description": "A panel that slides in from the side or bottom."
+    }
+  ],
+  "templates": [
+    {
+      "name": "saas-landing",
+      "title": "SaaS Landing",
+      "description": "A full landing page with aurora hero, logo marquee, feature cards and animated numbers.",
+      "tags": [
+        "Landing",
+        "Marketing"
+      ]
+    },
+    {
+      "name": "ai-landing",
+      "title": "AI Landing",
+      "description": "An AI product page with meteors, a glowing prompt box, reasoning and tool previews.",
+      "tags": [
+        "Landing",
+        "AI"
+      ]
+    },
+    {
+      "name": "pricing",
+      "title": "Pricing",
+      "description": "Three plans with a yearly switch, a highlighted plan and an FAQ.",
+      "tags": [
+        "Marketing"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "title": "Sign in",
+      "description": "Split screen sign in with validation, aurora panel and a quote.",
+      "tags": [
+        "Auth",
+        "Form"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "title": "Dashboard",
+      "description": "Sidebar, animated stat cards, a sortable orders table and goals.",
+      "tags": [
+        "App",
+        "Data"
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "title": "AI Chat",
+      "description": "A full chat app: history, streaming replies, reasoning, tools, sources and a model picker.",
+      "tags": [
+        "App",
+        "AI"
+      ]
     }
   ]
 }

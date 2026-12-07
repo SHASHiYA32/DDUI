@@ -1,0 +1,17 @@
+{
+  "name": "word-rotate",
+  "title": "Word Rotate",
+  "group": "Effects",
+  "description": "Swap through words in place without moving the layout.",
+  "files": [
+    {
+      "path": "word-rotate.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst css = `@keyframes dd-fx-word{from{opacity:0;transform:translateY(55%);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}\n@media (prefers-reduced-motion:reduce){.dd-fx-word{animation:none!important}}`;\n\n/** Swaps through a list of words in place. The box is as wide as the longest word, so nothing around it jumps. */\nexport function WordRotate({ words, interval = 2400, className }: { words: string[]; interval?: number; className?: string }) {\n  const [index, setIndex] = React.useState(0);\n  React.useEffect(() => {\n    if (words.length < 2 || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);\n    return () => clearInterval(timer);\n  }, [words.length, interval]);\n  return (\n    <span data-slot=\"dd-word-rotate\" className={cn(\"inline-grid\", className)}>\n      <style>{css}</style>\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      {words.map((w, i) => (\n        <span key={w} aria-hidden=\"true\" className={cn(\"dd-fx-word [grid-area:1/1]\", i !== index && \"invisible\")} style={i === index ? { animation: \"dd-fx-word 600ms var(--dd-ease, ease-out) backwards\" } : undefined}>{w}</span>\n      ))}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

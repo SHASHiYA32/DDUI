@@ -1,0 +1,17 @@
+{
+  "name": "marquee",
+  "title": "Marquee",
+  "group": "Effects",
+  "description": "Endless seamless scroll for logos, reviews and cards.",
+  "files": [
+    {
+      "path": "marquee.tsx",
+      "type": "ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst css = `@keyframes dd-fx-marquee-x{to{transform:translateX(calc(-100% - var(--dd-gap)))}}\n@keyframes dd-fx-marquee-y{to{transform:translateY(calc(-100% - var(--dd-gap)))}}\n.dd-fx-track{animation:dd-fx-marquee-x var(--dd-duration) linear infinite}\n.dd-fx-track[data-vertical]{animation-name:dd-fx-marquee-y}\n.dd-fx-track[data-reverse]{animation-direction:reverse}\n.dd-fx-marquee:hover .dd-fx-track[data-pause],.dd-fx-marquee:focus-within .dd-fx-track[data-pause]{animation-play-state:paused}\n@media (prefers-reduced-motion:reduce){.dd-fx-track{animation:none}}`;\n\nexport interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {\n  reverse?: boolean;\n  vertical?: boolean;\n  pauseOnHover?: boolean;\n  /** Seconds for one full loop. */\n  duration?: number;\n  /** Space between items, in pixels. */\n  gap?: number;\n  /** Fades the edges. */\n  fade?: boolean;\n  /** How many copies to render. Raise it when the content is short. */\n  repeat?: number;\n}\n\n/** An endless, seamless scroll of anything. */\nexport function Marquee({ reverse, vertical, pauseOnHover = true, duration = 30, gap = 16, fade = true, repeat = 2, className, style, children, ...props }: MarqueeProps) {\n  const edge = `linear-gradient(to ${vertical ? \"bottom\" : \"right\"}, transparent, #000 12%, #000 88%, transparent)`;\n  return (\n    <div data-slot=\"dd-marquee\" {...props} style={{ ...style, gap, [\"--dd-gap\" as string]: `${gap}px`, [\"--dd-duration\" as string]: `${duration}s`, ...(fade && { maskImage: edge, WebkitMaskImage: edge }) }}\n      className={cn(\"dd-fx-marquee flex overflow-hidden\", vertical ? \"flex-col\" : \"flex-row\", className)}>\n      <style>{css}</style>\n      {Array.from({ length: Math.max(2, repeat) }, (_, i) => (\n        <div key={i} aria-hidden={i > 0 || undefined} data-vertical={vertical || undefined} data-reverse={reverse || undefined} data-pause={pauseOnHover || undefined} style={{ gap }}\n          className={cn(\"dd-fx-track flex shrink-0 items-center justify-around\", vertical ? \"min-h-full flex-col\" : \"min-w-full\")}>{children}</div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

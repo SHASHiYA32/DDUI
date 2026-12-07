@@ -1,0 +1,17 @@
+{
+  "name": "border-beam",
+  "title": "Border Beam",
+  "group": "Effects",
+  "description": "A light that travels around a border.",
+  "files": [
+    {
+      "path": "border-beam.tsx",
+      "type": "ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst css = `@keyframes dd-fx-beam{to{offset-distance:100%}}\n@media (prefers-reduced-motion:reduce){.dd-fx-beam{animation:none}}`;\n\nexport interface BorderBeamProps {\n  /** Length of the light, in pixels. */\n  size?: number;\n  /** Seconds per lap. */\n  duration?: number;\n  delay?: number;\n  from?: string;\n  to?: string;\n  width?: number;\n  /** Must match the corner radius of the parent. */\n  radius?: number;\n  reverse?: boolean;\n  className?: string;\n}\n\n/** A light that travels around the border of its parent. Give the parent position: relative. */\nexport function BorderBeam({ size = 90, duration = 7, delay = 0, from = \"var(--dd-accent)\", to = \"var(--dd-accent-2)\", width = 2, radius = 24, reverse, className }: BorderBeamProps) {\n  const mask = \"linear-gradient(transparent, transparent), linear-gradient(#000, #000)\";\n  return (\n    <div data-slot=\"dd-border-beam\" aria-hidden=\"true\" className={cn(\"pointer-events-none absolute inset-0 rounded-[inherit]\", className)}\n      style={{ border: `${width}px solid transparent`, maskImage: mask, WebkitMaskImage: mask, maskClip: \"padding-box, border-box\", WebkitMaskClip: \"padding-box, border-box\", maskComposite: \"intersect\", WebkitMaskComposite: \"source-in\" }}>\n      <style>{css}</style>\n      <div className=\"dd-fx-beam absolute aspect-square\" style={{\n        width: size, background: `linear-gradient(to left, ${from}, ${to}, transparent)`, offsetPath: `rect(0 auto auto 0 round ${radius}px)`, offsetAnchor: \"90% 50%\",\n        animation: `dd-fx-beam ${duration}s linear ${-delay}s infinite${reverse ? \" reverse\" : \"\"}`,\n      }} />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

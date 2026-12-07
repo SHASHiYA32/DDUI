@@ -1,6 +1,7 @@
 import Link from "next/link";
 import index from "@/lib/generated/index.json";
 import { Code, Command } from "@/components/site/code";
+import { EffectsTease, TemplatesTease } from "@/components/site/home-sections";
 import { Hero } from "@/components/site/hero";
 import { Email } from "@/components/site/email";
 import { LogoMark } from "@/components/site/logo";
@@ -12,6 +13,8 @@ export default function Home() {
     <main className="home">
       <Hero />
       <Showcase />
+      <TemplatesTease />
+      <EffectsTease />
       <section className="section">
         <h2>Every component</h2>
         <p>Built for AI apps, forms, dashboards and settings screens.</p>

@@ -1,0 +1,17 @@
+{
+  "name": "blur-fade",
+  "title": "Blur Fade",
+  "group": "Effects",
+  "description": "Fade, unblur and slide in on scroll.",
+  "files": [
+    {
+      "path": "blur-fade.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface BlurFadeProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Seconds to wait once visible, for staggering. */\n  delay?: number;\n  direction?: \"up\" | \"down\" | \"left\" | \"right\";\n  /** Distance to travel, in pixels. */\n  offset?: number;\n  /** Play again every time it scrolls into view. */\n  repeat?: boolean;\n}\n\nconst from = (d: string, n: number) => (d === \"up\" ? `translateY(${n}px)` : d === \"down\" ? `translateY(${-n}px)` : d === \"left\" ? `translateX(${n}px)` : `translateX(${-n}px)`);\n\n/** Fades, unblurs and slides its content in when it scrolls into view. */\nexport function BlurFade({ delay = 0, direction = \"up\", offset = 18, repeat, className, style, children, ...props }: BlurFadeProps) {\n  const ref = React.useRef<HTMLDivElement>(null);\n  const [shown, setShown] = React.useState(false);\n  React.useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return setShown(true);\n    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); if (!repeat) io.disconnect(); } else if (repeat) setShown(false); }, { threshold: 0.15 });\n    io.observe(el);\n    return () => io.disconnect();\n  }, [repeat]);\n  return (\n    <div ref={ref} data-slot=\"dd-blur-fade\" {...props} className={cn(\"transition-[opacity,transform,filter] duration-700 ease-dd-out\", className)}\n      style={{ ...style, transitionDelay: `${delay}s`, opacity: shown ? 1 : 0, filter: shown ? \"blur(0)\" : \"blur(8px)\", transform: shown ? \"none\" : from(direction, offset) }}>{children}</div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

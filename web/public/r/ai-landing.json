@@ -1,0 +1,29 @@
+{
+  "name": "ai-landing",
+  "title": "AI Landing",
+  "description": "An AI product page with meteors, a glowing prompt box, reasoning and tool previews.",
+  "tags": [
+    "Landing",
+    "AI"
+  ],
+  "files": [
+    {
+      "path": "ai-landing.tsx",
+      "type": "templates",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { Aurora } from \"@/components/ui/aurora\";\nimport { BlurFade } from \"@/components/ui/blur-fade\";\nimport { BorderBeam } from \"@/components/ui/border-beam\";\nimport { Meteors } from \"@/components/ui/meteors\";\nimport { Orbit } from \"@/components/ui/orbit\";\nimport { PromptInput } from \"@/components/ui/prompt-input\";\nimport { PromptSuggestions } from \"@/components/ui/prompt-suggestions\";\nimport { Reasoning } from \"@/components/ui/reasoning\";\nimport { ShimmerText } from \"@/components/ui/shimmer-text\";\nimport { ToolCall } from \"@/components/ui/tool-call\";\n\nconst ideas = [{ title: \"Plan my week\" }, { title: \"Summarize this page\" }, { title: \"Write a launch email\" }, { title: \"Explain this code\" }];\n\nexport default function AiLanding() {\n  const [asked, setAsked] = React.useState(\"\");\n  return (\n    <main className=\"min-h-screen bg-dd-bg text-dd-text\">\n      <header className=\"mx-auto flex max-w-6xl items-center justify-between px-5 py-5\"><strong className=\"text-lg\">Assistant</strong><a href=\"#try\" className=\"text-sm font-semibold text-dd-accent-ink\">Try it</a></header>\n\n      <section className=\"relative isolate overflow-hidden px-5 pb-20 pt-14 text-center sm:pt-20\">\n        <Aurora intensity={0.25} /><Meteors count={12} />\n        <div className=\"relative mx-auto grid max-w-3xl justify-items-center gap-6\">\n          <span className=\"rounded-full px-4 py-2 text-xs font-bold shadow-dd-raised-sm\"><ShimmerText>Now with tools and long memory</ShimmerText></span>\n          <h1 className=\"m-0 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl\"><ShimmerText variant=\"gradient\">An assistant that does the work</ShimmerText></h1>\n          <p className=\"m-0 max-w-xl text-lg text-dd-muted\">Ask in plain words. It reads your files, uses your tools and asks before anything risky.</p>\n          <div id=\"try\" className=\"relative w-full max-w-xl rounded-[28px]\">\n            <PromptInput placeholder=\"What should we work on?\" onSubmit={setAsked} />\n            <BorderBeam radius={28} size={120} duration={8} />\n          </div>\n          <p role=\"status\" className=\"m-0 min-h-6 text-sm text-dd-muted\">{asked && `This is a template. \"${asked}\" would be sent to your model here.`}</p>\n          <PromptSuggestions items={ideas} onSelect={setAsked} />\n        </div>\n      </section>\n\n      <section className=\"mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-2\">\n        <BlurFade className=\"grid gap-5\">\n          <h2 className=\"m-0 text-3xl font-extrabold sm:text-4xl\">See how it thinks</h2>\n          <p className=\"m-0 text-dd-muted\">Every answer can show its reasoning and every action shows exactly what it did.</p>\n          <Reasoning defaultOpen duration={6}>Checking the calendar for free slots, then comparing them with the travel time.</Reasoning>\n          <ToolCall name=\"find_free_time\" status=\"success\" input={{ day: \"Thursday\" }} output=\"Free at 10:00 and 15:30\" />\n          <ToolCall name=\"send_invite\" status=\"approval\" input={{ to: \"team@example.com\", time: \"15:30\" }} />\n        </BlurFade>\n        <BlurFade delay={0.15} className=\"grid justify-items-center\">\n          <Orbit radius={110} center={<span className=\"grid size-16 place-items-center rounded-full bg-[image:var(--dd-fill)] text-xl font-extrabold text-dd-on-accent shadow-dd-glow\">AI</span>}>\n            {[\"Mail\", \"Docs\", \"Code\", \"Chat\", \"Data\"].map((t) => <span key={t} className=\"grid size-12 place-items-center rounded-full text-[11px] font-bold shadow-dd-raised-sm\">{t}</span>)}\n          </Orbit>\n        </BlurFade>\n      </section>\n\n      <footer className=\"mx-auto max-w-6xl border-t border-dd-line px-5 py-8 text-sm text-dd-muted\">© Assistant. Answers can be wrong. Check important facts.</footer>\n    </main>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "aurora",
+    "blur-fade",
+    "border-beam",
+    "meteors",
+    "orbit",
+    "prompt-input",
+    "prompt-suggestions",
+    "reasoning",
+    "shimmer-text",
+    "tool-call"
+  ]
+}

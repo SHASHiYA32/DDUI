@@ -17,7 +17,8 @@ ${color(35, "DD/UI")}  copy soft UI React components into your project
   ddui init                 add the theme to your global CSS and create ${CONFIG}
   ddui add <name...>        add only the components you name
   ddui add --all            add every component
-  ddui list                 show available components
+  ddui add <template>       add a full page template (and the components it needs)
+  ddui list                 show available components and templates
 
 Options
   --cwd <dir>               project folder (default: current folder)
@@ -129,15 +130,17 @@ async function imports(cwd, config, target, content) {
   const tsconfig = (await read(join(cwd, "tsconfig.json"))) ?? (await read(join(cwd, "jsconfig.json"))) ?? "";
   const alias = tsconfig.match(/"@\/\*"\s*:\s*\[\s*"([^"]*)\*"/);
   const base = alias ? resolve(cwd, alias[1]) : null;
-  return content.replace(/"@\/lib\/([a-z-]+)"/g, (_, name) => {
-    const lib = resolve(cwd, config.libDir, name);
+  const point = (dest) => {
     if (base) {
-      const rel = relative(base, lib);
+      const rel = relative(base, dest);
       if (!rel.startsWith("..")) return `"@/${posix(rel)}"`;
     }
-    const rel = posix(relative(dirname(target), lib));
+    const rel = posix(relative(dirname(target), dest));
     return `"${rel.startsWith(".") ? rel : `./${rel}`}"`;
-  });
+  };
+  return content
+    .replace(/"@\/lib\/([a-z-]+)"/g, (_, name) => point(resolve(cwd, config.libDir, name)))
+    .replace(/"@\/components\/ui\/([a-z-]+)"/g, (_, name) => point(resolve(cwd, config.componentsDir, name)));
 }
 
 async function install(cwd, wanted) {
@@ -176,7 +179,8 @@ async function add(names, opts) {
     queue.push(...(item.registryDependencies ?? []));
     for (const d of item.dependencies ?? []) deps.add(d);
     for (const file of item.files) {
-      const target = inside(opts.cwd, file.type === "lib" ? config.libDir : config.componentsDir, basename(file.path));
+      const folder = file.type === "lib" ? config.libDir : file.type === "templates" ? join(dirname(config.componentsDir), "templates") : config.componentsDir;
+      const target = inside(opts.cwd, folder, basename(file.path));
       const shown = posix(relative(opts.cwd, target));
       const current = await read(target);
       // Shared lib files are never overwritten unless you ask for them by name.
@@ -195,8 +199,12 @@ async function add(names, opts) {
 
 async function list(opts) {
   const registry = opts.registry ?? (await readConfig(opts.cwd))?.registry;
-  const { components } = await load("index", registry);
+  const { components, templates = [] } = await load("index", registry);
   for (const c of components) console.log(`${color(35, c.name.padEnd(20))}${c.description}`);
+  if (templates.length) {
+    console.log(`\nTemplates`);
+    for (const t of templates) console.log(`${color(36, t.name.padEnd(20))}${t.description}`);
+  }
 }
 
 try {

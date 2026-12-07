@@ -268,6 +268,175 @@
       ]
     },
     {
+      "name": "marquee",
+      "title": "Marquee",
+      "group": "Effects",
+      "description": "Endless seamless scroll for logos, reviews and cards.",
+      "files": [
+        "ui/marquee.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "border-beam",
+      "title": "Border Beam",
+      "group": "Effects",
+      "description": "A light that travels around a border.",
+      "files": [
+        "ui/border-beam.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "aurora",
+      "title": "Aurora",
+      "group": "Effects",
+      "description": "Slow blurred color that follows your accent.",
+      "files": [
+        "ui/aurora.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "grid-pattern",
+      "title": "Grid Pattern",
+      "group": "Effects",
+      "description": "A fine grid with squares that glow on and off.",
+      "files": [
+        "ui/grid-pattern.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "meteors",
+      "title": "Meteors",
+      "group": "Effects",
+      "description": "Shooting stars across a background.",
+      "files": [
+        "ui/meteors.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "ripple",
+      "title": "Ripple",
+      "group": "Effects",
+      "description": "Rings that breathe outward from the center.",
+      "files": [
+        "ui/ripple.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "title": "Spotlight Card",
+      "group": "Effects",
+      "description": "A card lit by a soft light that follows the pointer.",
+      "files": [
+        "ui/spotlight-card.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "title": "Tilt Card",
+      "group": "Effects",
+      "description": "A card that leans toward the pointer in 3D.",
+      "files": [
+        "ui/tilt-card.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "shimmer-text",
+      "title": "Shimmer Text",
+      "group": "Effects",
+      "description": "Text with a sweeping highlight or flowing gradient.",
+      "files": [
+        "ui/shimmer-text.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "word-rotate",
+      "title": "Word Rotate",
+      "group": "Effects",
+      "description": "Swap through words in place without moving the layout.",
+      "files": [
+        "ui/word-rotate.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "orbit",
+      "title": "Orbit",
+      "group": "Effects",
+      "description": "Items that circle a center and stay upright.",
+      "files": [
+        "ui/orbit.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "title": "Number Ticker",
+      "group": "Effects",
+      "description": "Counts up when scrolled into view.",
+      "files": [
+        "ui/number-ticker.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "blur-fade",
+      "title": "Blur Fade",
+      "group": "Effects",
+      "description": "Fade, unblur and slide in on scroll.",
+      "files": [
+        "ui/blur-fade.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "button",
       "title": "Button",
       "group": "Actions",
@@ -655,6 +824,147 @@
       "dependencies": [],
       "registryDependencies": [
         "utils"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "name": "saas-landing",
+      "title": "SaaS Landing",
+      "description": "A full landing page with aurora hero, logo marquee, feature cards and animated numbers.",
+      "tags": [
+        "Landing",
+        "Marketing"
+      ],
+      "files": [
+        "templates/saas-landing.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "aurora",
+        "blur-fade",
+        "border-beam",
+        "button",
+        "grid-pattern",
+        "marquee",
+        "number-ticker",
+        "shimmer-text",
+        "spotlight-card",
+        "word-rotate"
+      ]
+    },
+    {
+      "name": "ai-landing",
+      "title": "AI Landing",
+      "description": "An AI product page with meteors, a glowing prompt box, reasoning and tool previews.",
+      "tags": [
+        "Landing",
+        "AI"
+      ],
+      "files": [
+        "templates/ai-landing.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "aurora",
+        "blur-fade",
+        "border-beam",
+        "meteors",
+        "orbit",
+        "prompt-input",
+        "prompt-suggestions",
+        "reasoning",
+        "shimmer-text",
+        "tool-call"
+      ]
+    },
+    {
+      "name": "pricing",
+      "title": "Pricing",
+      "description": "Three plans with a yearly switch, a highlighted plan and an FAQ.",
+      "tags": [
+        "Marketing"
+      ],
+      "files": [
+        "templates/pricing.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "accordion",
+        "badge",
+        "border-beam",
+        "button",
+        "switch"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "title": "Sign in",
+      "description": "Split screen sign in with validation, aurora panel and a quote.",
+      "tags": [
+        "Auth",
+        "Form"
+      ],
+      "files": [
+        "templates/sign-in.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "aurora",
+        "button",
+        "checkbox",
+        "grid-pattern",
+        "input",
+        "toast"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "title": "Dashboard",
+      "description": "Sidebar, animated stat cards, a sortable orders table and goals.",
+      "tags": [
+        "App",
+        "Data"
+      ],
+      "files": [
+        "templates/dashboard.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "data-table",
+        "progress",
+        "stat-card",
+        "tabs"
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "title": "AI Chat",
+      "description": "A full chat app: history, streaming replies, reasoning, tools, sources and a model picker.",
+      "tags": [
+        "App",
+        "AI"
+      ],
+      "files": [
+        "templates/ai-chat.tsx"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ai-loader",
+        "chat",
+        "context-meter",
+        "message-actions",
+        "model-selector",
+        "prompt-input",
+        "prompt-suggestions",
+        "reasoning",
+        "sources",
+        "streaming-text",
+        "tool-call"
       ]
     }
   ]

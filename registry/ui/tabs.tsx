@@ -56,7 +56,7 @@ export function Tabs({ items, label = "Sections", value, defaultValue, onValueCh
         ))}
       </div>
       {items[index]?.content !== undefined && (
-        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${index}`} tabIndex={0} key={current} className="animate-dd-panel rounded-lg text-left text-[15px] leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-dd-accent-ink">{items[index].content}</div>
+        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${index}`} key={current} className="animate-dd-panel rounded-lg text-left text-[15px] leading-relaxed">{items[index].content}</div>
       )}
     </div>
   );

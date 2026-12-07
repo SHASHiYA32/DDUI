@@ -1,0 +1,30 @@
+{
+  "name": "ai-chat",
+  "title": "AI Chat",
+  "description": "A full chat app: history, streaming replies, reasoning, tools, sources and a model picker.",
+  "tags": [
+    "App",
+    "AI"
+  ],
+  "files": [
+    {
+      "path": "ai-chat.tsx",
+      "type": "templates",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { AiLoader } from \"@/components/ui/ai-loader\";\nimport { Chat, ChatMessage } from \"@/components/ui/chat\";\nimport { ContextMeter } from \"@/components/ui/context-meter\";\nimport { MessageActions } from \"@/components/ui/message-actions\";\nimport { ModelSelector } from \"@/components/ui/model-selector\";\nimport { PromptInput } from \"@/components/ui/prompt-input\";\nimport { PromptSuggestions } from \"@/components/ui/prompt-suggestions\";\nimport { Reasoning } from \"@/components/ui/reasoning\";\nimport { Sources } from \"@/components/ui/sources\";\nimport { StreamingText } from \"@/components/ui/streaming-text\";\nimport { ToolCall } from \"@/components/ui/tool-call\";\n\ntype Message = { id: number; from: \"user\" | \"assistant\"; text: string };\nconst models = [{ id: \"fast\", name: \"Fast\", description: \"Quick answers\" }, { id: \"smart\", name: \"Smart\", description: \"Better for hard problems\", badge: \"Pro\" }];\nconst history = [\"Launch checklist\", \"Refund policy\", \"Trip to Kandy\"];\n\nexport default function AiChat() {\n  const [messages, setMessages] = React.useState<Message[]>([]);\n  const [busy, setBusy] = React.useState(false);\n  const [model, setModel] = React.useState(\"fast\");\n  const timer = React.useRef<number>(undefined);\n  React.useEffect(() => () => window.clearTimeout(timer.current), []);\n\n  function send(text: string) {\n    setMessages((m) => [...m, { id: m.length, from: \"user\", text }]);\n    setBusy(true);\n    // Replace this timeout with a streaming request to your model.\n    timer.current = window.setTimeout(() => {\n      setMessages((m) => [...m, { id: m.length, from: \"assistant\", text: `Here is a sample answer to \"${text}\". Connect your model to see a real one.` }]);\n      setBusy(false);\n    }, 1400);\n  }\n\n  return (\n    <div className=\"grid h-screen bg-dd-bg text-dd-text lg:grid-cols-[260px_minmax(0,1fr)]\">\n      <aside className=\"hidden content-start gap-2 p-5 lg:grid\">\n        <button type=\"button\" onClick={() => setMessages([])} className=\"mb-3 cursor-pointer rounded-xl bg-[image:var(--dd-fill)] px-4 py-3 text-sm font-bold text-dd-on-accent shadow-dd-glow focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-dd-accent-ink\">New chat</button>\n        {history.map((h) => <a key={h} href=\"#\" className=\"truncate rounded-xl px-3 py-2.5 text-sm font-semibold text-dd-muted hover:shadow-dd-inset\">{h}</a>)}\n      </aside>\n      <main className=\"mx-auto grid h-screen min-h-0 w-full max-w-3xl grid-rows-[minmax(0,1fr)_auto] gap-4 p-4 sm:p-6\">\n        {messages.length === 0 ? (\n          <div className=\"grid content-center justify-items-center gap-6 text-center\">\n            <h1 className=\"m-0 text-3xl font-extrabold\">How can I help?</h1>\n            <PromptSuggestions layout=\"cards\" onSelect={send} items={[{ title: \"Draft an email\", description: \"Short and polite\" }, { title: \"Explain a topic\", description: \"In simple words\" }, { title: \"Plan a trip\", description: \"With a budget\" }]} />\n          </div>\n        ) : (\n          <Chat className=\"h-full\" label=\"Conversation\">\n            {messages.map((m) => (\n              <ChatMessage key={m.id} from={m.from} footer={m.from === \"assistant\" ? <MessageActions copyText={m.text} onRegenerate={() => send(messages[m.id - 1].text)} onRate={() => {}} /> : undefined}>\n                {m.from === \"assistant\" ? (<div className=\"grid gap-3\">\n                  {m.id === 1 && <><Reasoning duration={3}>Looking for the best way to answer in a few short steps.</Reasoning><ToolCall name=\"search_web\" status=\"success\" input={{ query: messages[0].text }} output=\"3 results\" /></>}\n                  <StreamingText text={m.text} speed={60} />\n                  {m.id === 1 && <Sources items={[{ title: \"Example source\", url: \"https://example.com\", snippet: \"Replace with your real sources.\" }]} />}\n                </div>) : m.text}\n              </ChatMessage>\n            ))}\n            {busy && <ChatMessage from=\"assistant\"><AiLoader /></ChatMessage>}\n          </Chat>\n        )}\n        <PromptInput loading={busy} onStop={() => { window.clearTimeout(timer.current); setBusy(false); }} onSubmit={send} toolbar={<><ModelSelector side=\"top\" models={models} value={model} onValueChange={setModel} /><ContextMeter used={messages.length * 900 + 1200} limit={128000} /></>} />\n      </main>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "ai-loader",
+    "chat",
+    "context-meter",
+    "message-actions",
+    "model-selector",
+    "prompt-input",
+    "prompt-suggestions",
+    "reasoning",
+    "sources",
+    "streaming-text",
+    "tool-call"
+  ]
+}

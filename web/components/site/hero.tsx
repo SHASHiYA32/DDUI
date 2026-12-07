@@ -2,6 +2,16 @@
 import Link from "next/link";
 import * as React from "react";
 import index from "@/lib/generated/index.json";
+import templates from "@/lib/generated/templates.json";
+import { Aurora } from "@/components/ui/aurora";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { BorderBeam } from "@/components/ui/border-beam";
+import { GridPattern } from "@/components/ui/grid-pattern";
+import { Marquee } from "@/components/ui/marquee";
+import { Meteors } from "@/components/ui/meteors";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { ShimmerText } from "@/components/ui/shimmer-text";
+import { WordRotate } from "@/components/ui/word-rotate";
 import { AiLoader } from "@/components/ui/ai-loader";
 import { AutonomyDial } from "@/components/ui/autonomy-dial";
 import { AvatarGroup } from "@/components/ui/avatar";
@@ -74,37 +84,49 @@ function HeroFresh() {
 }
 
 export function Hero() {
+  const count = index.components.length;
   return (
     <section className="hero">
-      <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-bg" aria-hidden="true"><Aurora intensity={0.34} /><GridPattern size={44} squares={12} /><Meteors count={10} /></div>
       <div className="hero-copy">
-        <Link className="hero-pill" href="/docs/components/autonomy-dial"><LogoMark size={22} /><span><strong>New:</strong> next generation components</span><span aria-hidden="true">→</span></Link>
-        <h1>Soft interfaces that <em>think with you.</em></h1>
-        <p>{index.components.length} animated React components for products and AI apps. Light, dark and five color themes. Install only what you need, and own every file.</p>
-        <div className="row center">
-          <Link className="cta cta-solid" href="/docs/components">Browse components</Link>
-          <Link className="cta" href="/docs/installation">Get started</Link>
-        </div>
-        <CopyLine text="npx ddui-cli@latest init" />
+        <BlurFade><Link className="hero-pill" href="/templates"><LogoMark size={22} /><span><strong><ShimmerText>New</ShimmerText></strong> page templates and effects</span><span aria-hidden="true">→</span></Link></BlurFade>
+        <BlurFade delay={0.08}><h1>Build <span className="hero-word"><WordRotate words={["soft", "animated", "AI-ready", "accessible"]} /></span> interfaces in minutes</h1></BlurFade>
+        <BlurFade delay={0.16}><p>{count} animated React components, full page templates and decorative effects. Light, dark and five color themes. Copy the source and own every file.</p></BlurFade>
+        <BlurFade delay={0.24}><div className="row center">
+          <Link className="cta cta-solid" href="/templates">Browse templates</Link>
+          <Link className="cta" href="/docs/components">Browse components</Link>
+        </div></BlurFade>
+        <BlurFade delay={0.32}><CopyLine text="npx ddui-cli@latest init" /></BlurFade>
       </div>
-      <div className="hero-stage" role="group" aria-label="Live component examples">
-        <div className="hero-col">
-          <div className="tile tile-pad float-a"><AutonomyDial compact levels={[{ id: "s", label: "Suggest", risk: "low" }, { id: "a", label: "Assist", risk: "low" }, { id: "g", label: "Act", risk: "medium" }, { id: "f", label: "Auto", risk: "high" }]} defaultValue="g" /></div>
-          <div className="float-b"><HeroTool /></div>
-          <div className="tile tile-pad float-c">
-            <div className="flex flex-wrap items-center justify-between gap-3"><AvatarGroup people={people} max={3} size={40} /><Badge tone="success" live>Live</Badge></div>
-            <Switch label="Notify the team" defaultChecked />
+      <div className="hero-marquee" aria-label="Works with">
+        <Marquee duration={32} gap={14}>{["React", "Next.js", "Vite", "Remix", "Tailwind CSS v4", "TypeScript", "React 18", "React 19"].map((t) => <span key={t} className="hero-chip">{t}</span>)}</Marquee>
+      </div>
+      <div className="hero-frame">
+        <div className="hero-stage" role="group" aria-label="Live component examples">
+          <div className="hero-col">
+            <div className="tile tile-pad float-a"><AutonomyDial compact levels={[{ id: "s", label: "Suggest", risk: "low" }, { id: "a", label: "Assist", risk: "low" }, { id: "g", label: "Act", risk: "medium" }, { id: "f", label: "Auto", risk: "high" }]} defaultValue="g" /></div>
+            <div className="float-b"><HeroTool /></div>
+            <div className="tile tile-pad float-c">
+              <div className="flex flex-wrap items-center justify-between gap-3"><AvatarGroup people={people} max={3} size={40} /><Badge tone="success" live>Live</Badge></div>
+              <Switch label="Notify the team" defaultChecked />
+            </div>
+          </div>
+          <div className="hero-col hero-main"><HeroChat /></div>
+          <div className="hero-col">
+            <div className="float-c"><ChangeReview title="AI edits" parts={["We ", { id: "a", before: "are shipping", after: "ship", reason: "Shorter." }, " on ", { id: "b", before: "Friday", after: "Monday", reason: "Safer release day." }, "."]} /></div>
+            <div className="tile tile-pad float-a justify-items-center">
+              <HeroFresh />
+              <HoldButton tone="danger" onConfirm={() => toast.error("Cache cleared", { position: "top-center" })}>Hold to clear cache</HoldButton>
+            </div>
           </div>
         </div>
-        <div className="hero-col hero-main"><HeroChat /></div>
-        <div className="hero-col">
-          <div className="float-c"><ChangeReview title="AI edits" parts={["We ", { id: "a", before: "are shipping", after: "ship", reason: "Shorter." }, " on ", { id: "b", before: "Friday", after: "Monday", reason: "Safer release day." }, "."]} /></div>
-          <div className="tile tile-pad float-a justify-items-center">
-            <HeroFresh />
-            <HoldButton tone="danger" onConfirm={() => toast.error("Cache cleared", { position: "top-center" })}>Hold to clear cache</HoldButton>
-          </div>
-        </div>
+        <BorderBeam radius={36} size={160} duration={10} />
       </div>
+      <dl className="hero-stats">
+        {([[count, "Components", ""], [templates.length, "Page templates", ""], [index.components.filter((c) => c.group === "Effects").length, "Decor effects", ""], [5, "Color themes", ""]] as [number, string, string][]).map(([n, l]) => (
+          <div key={l}><dt><NumberTicker value={n} /></dt><dd>{l}</dd></div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -1,0 +1,17 @@
+{
+  "name": "grid-pattern",
+  "title": "Grid Pattern",
+  "group": "Effects",
+  "description": "A fine grid with squares that glow on and off.",
+  "files": [
+    {
+      "path": "grid-pattern.tsx",
+      "type": "ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst css = `@keyframes dd-fx-cell{0%,100%{opacity:0}50%{opacity:1}}\n@media (prefers-reduced-motion:reduce){.dd-fx-cell{animation:none!important;opacity:0}}`;\ninterface Cell { id: number; x: number; y: number; delay: number }\n\n/** A fine grid with squares that glow on and off. Place it inside a relative parent. */\nexport function GridPattern({ size = 40, squares = 14, duration = 4, fade = true, className }: { size?: number; squares?: number; duration?: number; fade?: boolean; className?: string }) {\n  const root = React.useRef<HTMLDivElement>(null);\n  const [cells, setCells] = React.useState<Cell[]>([]);\n  const dims = React.useRef({ cols: 0, rows: 0 });\n  const pick = (id: number, delay = 0): Cell => ({ id, x: Math.floor(Math.random() * dims.current.cols), y: Math.floor(Math.random() * dims.current.rows), delay });\n\n  React.useEffect(() => {\n    const el = root.current;\n    if (!el) return;\n    const measure = () => {\n      dims.current = { cols: Math.max(1, Math.floor(el.clientWidth / size)), rows: Math.max(1, Math.floor(el.clientHeight / size)) };\n      setCells(Array.from({ length: squares }, (_, i) => pick(i, Math.random() * duration)));\n    };\n    measure();\n    const ro = new ResizeObserver(measure);\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, [size, squares, duration]);\n\n  const lines = \"linear-gradient(to right, var(--dd-line) 1px, transparent 1px), linear-gradient(to bottom, var(--dd-line) 1px, transparent 1px)\";\n  const edge = \"radial-gradient(ellipse at center, #000 25%, transparent 75%)\";\n  return (\n    <div ref={root} data-slot=\"dd-grid-pattern\" aria-hidden=\"true\" className={cn(\"pointer-events-none absolute inset-0 overflow-hidden\", className)}\n      style={{ backgroundImage: lines, backgroundSize: `${size}px ${size}px`, ...(fade && { maskImage: edge, WebkitMaskImage: edge }) }}>\n      <style>{css}</style>\n      {cells.map((c) => (\n        <i key={c.id} className=\"dd-fx-cell absolute opacity-0\" onAnimationIteration={() => setCells((list) => list.map((x) => (x.id === c.id ? pick(c.id) : x)))}\n          style={{ left: c.x * size + 1, top: c.y * size + 1, width: size - 1, height: size - 1, background: \"color-mix(in srgb, var(--dd-accent) 22%, transparent)\", animation: `dd-fx-cell ${duration}s ease-in-out ${c.delay}s infinite` }} />\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ]
+}

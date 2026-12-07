@@ -1,0 +1,27 @@
+{
+  "name": "dashboard",
+  "title": "Dashboard",
+  "description": "Sidebar, animated stat cards, a sortable orders table and goals.",
+  "tags": [
+    "App",
+    "Data"
+  ],
+  "files": [
+    {
+      "path": "dashboard.tsx",
+      "type": "templates",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { Avatar } from \"@/components/ui/avatar\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\nimport { Card, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\";\nimport { DataTable } from \"@/components/ui/data-table\";\nimport { Progress } from \"@/components/ui/progress\";\nimport { StatCard } from \"@/components/ui/stat-card\";\nimport { Tabs } from \"@/components/ui/tabs\";\n\nconst ranges = {\n  week: { revenue: 12480, users: 1294, orders: 318, trend: [4, 7, 6, 9, 8, 12, 14] },\n  month: { revenue: 48250, users: 5830, orders: 1462, trend: [12, 18, 15, 22, 21, 30, 39] },\n};\ntype Order = { id: string; customer: string; status: \"Paid\" | \"Pending\" | \"Refunded\"; total: number };\nconst orders: Order[] = [\n  { id: \"#1042\", customer: \"Amaya Perera\", status: \"Paid\", total: 128 }, { id: \"#1043\", customer: \"Kasun Silva\", status: \"Pending\", total: 64.5 },\n  { id: \"#1044\", customer: \"Nimal Fernando\", status: \"Paid\", total: 310 }, { id: \"#1045\", customer: \"Dilini Jay\", status: \"Refunded\", total: 42 },\n  { id: \"#1046\", customer: \"Ravi Kumar\", status: \"Paid\", total: 89.9 }, { id: \"#1047\", customer: \"Sara Lee\", status: \"Pending\", total: 215 },\n];\nconst tone = { Paid: \"success\", Pending: \"warning\", Refunded: \"neutral\" } as const;\nconst nav = [\"Overview\", \"Orders\", \"Customers\", \"Reports\", \"Settings\"];\n\nexport default function Dashboard() {\n  const [range, setRange] = React.useState<keyof typeof ranges>(\"month\");\n  const d = ranges[range];\n  return (\n    <div className=\"grid min-h-screen bg-dd-bg text-dd-text lg:grid-cols-[230px_minmax(0,1fr)]\">\n      <aside className=\"hidden gap-2 p-5 lg:grid lg:content-start\">\n        <strong className=\"mb-4 px-3 text-lg\">Store</strong>\n        {nav.map((n, i) => <a key={n} href=\"#\" aria-current={i === 0 ? \"page\" : undefined} className=\"rounded-xl px-3 py-2.5 text-sm font-semibold text-dd-muted aria-[current=page]:text-dd-accent-ink aria-[current=page]:shadow-dd-inset\">{n}</a>)}\n      </aside>\n      <main className=\"grid min-w-0 content-start gap-6 p-5 sm:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-4\">\n          <div><h1 className=\"m-0 text-2xl font-extrabold\">Overview</h1><p className=\"m-0 text-sm text-dd-muted\">Sample data for this template.</p></div>\n          <div className=\"flex items-center gap-4\"><Tabs label=\"Time range\" value={range} onValueChange={(v) => setRange(v as keyof typeof ranges)} items={[{ value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]} /><Avatar name=\"Amaya Perera\" size={40} status=\"online\" /></div>\n        </div>\n        <div className=\"grid gap-5 sm:grid-cols-3\">\n          <StatCard label=\"Revenue\" value={d.revenue} format={(v) => `$${Math.round(v).toLocaleString(\"en-US\")}`} change={12.4} trend={d.trend} />\n          <StatCard label=\"Active users\" value={d.users} change={9.7} trend={d.trend.map((v, i) => v + (i % 2) * 4)} />\n          <StatCard label=\"Orders\" value={d.orders} change={-1.4} trend={[9, 12, 8, 14, 11, 13, 12]} />\n        </div>\n        <h2 className=\"sr-only\">Orders and goals</h2>\n        <div className=\"grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]\">\n          <DataTable<Order> caption=\"Recent orders\" rowKey={(r) => r.id} pageSize={5} searchable\n            columns={[{ key: \"id\", header: \"Order\" }, { key: \"customer\", header: \"Customer\", sortable: true }, { key: \"status\", header: \"Status\", render: (r) => <Badge tone={tone[r.status]}>{r.status}</Badge> }, { key: \"total\", header: \"Total\", sortable: true, align: \"right\", render: (r) => `$${r.total.toFixed(2)}` }]}\n            rows={orders} />\n          <Card>\n            <CardHeader><CardTitle>Goals</CardTitle><CardDescription>This month.</CardDescription></CardHeader>\n            <Progress label=\"Sales target\" value={72} /><Progress label=\"New customers\" value={48} />\n            <Button size=\"sm\">View report</Button>\n          </Card>\n        </div>\n      </main>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "data-table",
+    "progress",
+    "stat-card",
+    "tabs"
+  ]
+}
