@@ -7,6 +7,7 @@ import { Email } from "@/components/site/email";
 import { LogoMark } from "@/components/site/logo";
 import { Showcase } from "@/components/site/showcase";
 import { Accents, ModeToggle } from "@/components/site/theme";
+import Footer from "@/components/site/footer";
 
 export default function Home() {
   return (
@@ -37,10 +38,11 @@ export default function Home() {
         </div>
         <Command args="add button" />
       </section>
-      <footer className="flex flex-wrap items-center justify-between gap-4">
+      {/* <footer className="flex flex-wrap items-center justify-between gap-4">
         <span className="flex items-center gap-3"><LogoMark size={28} />DD/UI</span>
         <span className="flex flex-wrap gap-x-5 gap-y-1"><Link href="/docs/feedback">Suggest or report a bug</Link><Email /></span>
-      </footer>
+      </footer> */}
+      <Footer />
     </main>
   );
 }
