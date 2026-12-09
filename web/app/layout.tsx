@@ -13,8 +13,10 @@ export const metadata: Metadata = {
   },
   description:
     "Animated, neumorphic React components with light and dark themes. Copy the source into your project.",
-  
-verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } : undefined,
+
+  verification: {
+    google: "ApQOLT6v7-Isi9wGxNTEwWjNppWu_reHG_PA0iLaXao",
+  },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
