@@ -156,9 +156,7 @@ export function Hero() {
         </BlurFade>
         <h1 id="hero-title">
           <span className="hero-word">
-            <WordRotate
-              words={["soft", "animated", "AI-ready", "accessible"]}
-            />
+            <WordRotate words={["soft", "animated", "AI-ready", "accessible"]}/>
           </span>{" "}
           React interfaces in minutes
         </h1>
