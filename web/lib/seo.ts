@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 /** Set NEXT_PUBLIC_SITE_URL to your real domain when you build, for example https://ddui.dev */
 export const SITE = {
   name: "DD/UI",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddui.dev").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddui-by-devdynamo.vercel.app").replace(
     /\/$/,
     "",
   ),
